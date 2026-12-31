@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <defs>
+    <linearGradient id="bgSlate" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22252E"/>
+      <stop offset="55%" stop-color="#181A22"/>
+      <stop offset="100%" stop-color="#101218"/>
+    </linearGradient>
+    <linearGradient id="walnutDesk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3E2E24"/>
+      <stop offset="100%" stop-color="#261B15"/>
+    </linearGradient>
+    <linearGradient id="laptopAlum" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6B707B"/>
+      <stop offset="50%" stop-color="#9CA2AE"/>
+      <stop offset="100%" stop-color="#5B606A"/>
+    </linearGradient>
+    <linearGradient id="mlBand" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7B9EFF" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#FF786F" stop-opacity="0.18"/>
+    </linearGradient>
+    <filter id="drop" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="28" stdDeviation="24" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- Architectural Studio Wall & Dark Walnut Desk -->
+  <rect width="1600" height="1000" fill="url(#bgSlate)"/>
+  <circle cx="380" cy="140" r="420" fill="#7B9EFF" opacity="0.08"/>
+  <circle cx="1280" cy="240" r="340" fill="#FF786F" opacity="0.07"/>
+  <rect y="728" width="1600" height="272" fill="url(#walnutDesk)"/>
+  <line x1="0" y1="728" x2="1600" y2="728" stroke="#533F32" stroke-width="2"/>
+
+  <!-- Space-Grey MacBook Pro -->
+  <g filter="url(#drop)">
+    <!-- Screen Lid -->
+    <rect x="210" y="106" width="1180" height="660" rx="26" fill="#0B0C10" stroke="#454A56" stroke-width="4"/>
+    <!-- Camera Notch -->
+    <rect x="748" y="110" width="104" height="20" rx="8" fill="#0B0C10"/>
+    <!-- Display Canvas -->
+    <rect x="234" y="130" width="1132" height="612" rx="10" fill="#0E1117"/>
+
+    <!-- Top Portal Bar -->
+    <rect x="234" y="130" width="1132" height="54" fill="#131722"/>
+    <line x1="234" y1="184" x2="1366" y2="184" stroke="#222838" stroke-width="1"/>
+    <circle cx="264" cy="157" r="8" fill="#7B9EFF"/>
+    <text x="282" y="162" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">AutoPulse ML</text>
+    <rect x="412" y="145" width="142" height="24" rx="12" fill="#1E293B"/>
+    <circle cx="426" cy="157" r="3.5" fill="#5EEAD4"/>
+    <text x="438" y="161" font-family="monospace" font-size="10" fill="#5EEAD4">XGBOOST v4 · 380ms</text>
+
+    <rect x="1164" y="144" width="176" height="26" rx="13" fill="#7B9EFF"/>
+    <text x="1252" y="161" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#09090B">EXPORT PDF APPRAISAL</text>
+
+    <!-- Left Vehicle Profile & Valuation Card -->
+    <rect x="260" y="206" width="430" height="512" rx="16" fill="#151925" stroke="#252C3E"/>
+    <text x="284" y="236" font-family="monospace" font-size="10" fill="#7B9EFF">LIVE VEHICLE VALUATION · PUNE / UAE</text>
+    <text x="284" y="268" font-family="system-ui, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">2024 Creta SX(O) IVT</text>
+    <text x="284" y="290" font-family="monospace" font-size="11" fill="#94A3B8">18,400 KM · 1ST OWNER · PETROL AUTO</text>
+
+    <!-- Sleek Vector Car Profile Diagram -->
+    <rect x="284" y="310" width="382" height="154" rx="12" fill="#0D1018" stroke="#1F2636"/>
+    <path d="M332,418 L352,386 L402,356 L516,356 L576,386 L622,396 L628,418 Z" fill="none" stroke="#7B9EFF" stroke-width="2.5"/>
+    <path d="M408,364 L496,364 L544,388 L382,388 Z" fill="#7B9EFF" opacity="0.16"/>
+    <circle cx="388" cy="422" r="22" fill="#0D1018" stroke="#5EEAD4" stroke-width="3"/>
+    <circle cx="388" cy="422" r="8" fill="#5EEAD4"/>
+    <circle cx="568" cy="422" r="22" fill="#0D1018" stroke="#5EEAD4" stroke-width="3"/>
+    <circle cx="568" cy="422" r="8" fill="#5EEAD4"/>
+    <text x="300" y="334" font-family="monospace" font-size="9" fill="#64748B">REG SCAN VERIFIED · CLEAN HISTORY</text>
+
+    <!-- Fair Valuation Output -->
+    <rect x="284" y="484" width="382" height="106" rx="12" fill="#0E131F" stroke="#334155"/>
+    <text x="304" y="510" font-family="monospace" font-size="10" fill="#94A3B8">PREDICTED FAIR TRADE-IN VALUE</text>
+    <text x="304" y="550" font-family="system-ui, sans-serif" font-size="34" font-weight="700" fill="#FFFFFF">₹16,45,000</text>
+    <text x="304" y="574" font-family="monospace" font-size="10" fill="#5EEAD4">RETAIL TARGET: ₹17.85L · MARGIN +8.5%</text>
+
+    <!-- Confidence Ring Metric -->
+    <rect x="284" y="606" width="184" height="90" rx="12" fill="#1C2233"/>
+    <text x="300" y="632" font-family="monospace" font-size="9" fill="#94A3B8">R² CONFIDENCE</text>
+    <text x="300" y="668" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="#7B9EFF">95.4%</text>
+
+    <rect x="482" y="606" width="184" height="90" rx="12" fill="#1C2233"/>
+    <text x="498" y="632" font-family="monospace" font-size="9" fill="#94A3B8">MARKET LIQUIDITY</text>
+    <text x="498" y="668" font-family="system-ui, sans-serif" font-size="26" font-weight="700" fill="#FF786F">11 Days</text>
+
+    <!-- Right Depreciation Curve & Feature Weights -->
+    <rect x="714" y="206" width="626" height="316" rx="16" fill="#151925" stroke="#252C3E"/>
+    <text x="740" y="238" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">36-Month Predictive Depreciation Vector</text>
+    <text x="740" y="258" font-family="monospace" font-size="10" fill="#94A3B8">CONFIDENCE BAND ±2.8% · TRAINED ON 450,000+ REGIONAL LISTINGS</text>
+
+    <!-- Grid Lines -->
+    <line x1="740" y1="305" x2="1312" y2="305" stroke="#1E2536" stroke-width="1"/>
+    <line x1="740" y1="365" x2="1312" y2="365" stroke="#1E2536" stroke-width="1"/>
+    <line x1="740" y1="425" x2="1312" y2="425" stroke="#1E2536" stroke-width="1"/>
+    <line x1="740" y1="485" x2="1312" y2="485" stroke="#2C354C" stroke-width="1"/>
+
+    <!-- Confidence Band Polygon -->
+    <path d="M740,295 C880,318 1060,368 1312,422 L1312,470 C1060,418 880,356 740,322 Z" fill="url(#mlBand)"/>
+    <!-- Primary Prediction Line -->
+    <path d="M740,308 C880,336 1060,392 1312,446" fill="none" stroke="#7B9EFF" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="740" cy="308" r="6" fill="#5EEAD4"/>
+    <circle cx="930" cy="350" r="5" fill="#7B9EFF"/>
+    <circle cx="1120" cy="404" r="5" fill="#7B9EFF"/>
+    <circle cx="1312" cy="446" r="6" fill="#FF786F"/>
+
+    <text x="740" y="506" font-family="monospace" font-size="10" fill="#94A3B8">TODAY · ₹16.45L</text>
+    <text x="930" y="506" text-anchor="middle" font-family="monospace" font-size="10" fill="#94A3B8">+12M · ₹14.90L</text>
+    <text x="1120" y="506" text-anchor="middle" font-family="monospace" font-size="10" fill="#94A3B8">+24M · ₹13.20L</text>
+    <text x="1312" y="506" text-anchor="end" font-family="monospace" font-size="10" fill="#FF786F">+36M · ₹11.75L</text>
+
+    <!-- Bottom Feature Importance Row -->
+    <rect x="714" y="540" width="626" height="178" rx="16" fill="#151925" stroke="#252C3E"/>
+    <text x="740" y="570" font-family="monospace" font-size="10" fill="#94A3B8">LIVE SHAP FEATURE ATTRIBUTION</text>
+
+    <text x="740" y="604" font-family="system-ui, sans-serif" font-size="12" fill="#E2E8F0">Regional City Demand (Pune)</text>
+    <rect x="944" y="592" width="290" height="14" rx="7" fill="#1E2536"/>
+    <rect x="944" y="592" width="248" height="14" rx="7" fill="#5EEAD4"/>
+    <text x="1312" y="604" text-anchor="end" font-family="monospace" font-size="11" fill="#5EEAD4">+₹92K</text>
+
+    <text x="740" y="642" font-family="system-ui, sans-serif" font-size="12" fill="#E2E8F0">Low Mileage Curve (18.4k km)</text>
+    <rect x="944" y="630" width="290" height="14" rx="7" fill="#1E2536"/>
+    <rect x="944" y="630" width="206" height="14" rx="7" fill="#7B9EFF"/>
+    <text x="1312" y="642" text-anchor="end" font-family="monospace" font-size="11" fill="#7B9EFF">+₹64K</text>
+
+    <text x="740" y="680" font-family="system-ui, sans-serif" font-size="12" fill="#E2E8F0">Seasonal Festival Index</text>
+    <rect x="944" y="668" width="290" height="14" rx="7" fill="#1E2536"/>
+    <rect x="944" y="668" width="154" height="14" rx="7" fill="#FF786F"/>
+    <text x="1312" y="680" text-anchor="end" font-family="monospace" font-size="11" fill="#FF786F">+₹38K</text>
+
+    <!-- Laptop Aluminum Base Deck -->
+    <path d="M120,766 L1480,766 L1448,804 L152,804 Z" fill="url(#laptopAlum)"/>
+    <rect x="708" y="766" width="184" height="10" rx="5" fill="#4B505A"/>
+  </g>
+</svg>

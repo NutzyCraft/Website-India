@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <defs>
+    <linearGradient id="concreteBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E5E6EB"/>
+      <stop offset="60%" stop-color="#D5D8E2"/>
+      <stop offset="100%" stop-color="#C1C5D2"/>
+    </linearGradient>
+    <linearGradient id="deskConcrete" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ECEEF2"/>
+      <stop offset="100%" stop-color="#CFD3DE"/>
+    </linearGradient>
+    <filter id="devShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="24" stdDeviation="20" flood-color="#11131C" flood-opacity="0.26"/>
+    </filter>
+  </defs>
+
+  <!-- Modern Light Concrete Studio Stage -->
+  <rect width="1600" height="1000" fill="url(#concreteBg)"/>
+  <rect y="715" width="1600" height="285" fill="url(#deskConcrete)"/>
+  <line x1="0" y1="715" x2="1600" y2="715" stroke="#B7BCCB" stroke-width="2"/>
+
+  <!-- Left: Dispatch Tablet displaying Live Rail Corridor Telemetry -->
+  <g filter="url(#devShadow)" transform="translate(106, 128)">
+    <rect width="786" height="632" rx="30" fill="#13141B" stroke="#363948" stroke-width="3"/>
+    <rect x="20" y="20" width="746" height="592" rx="16" fill="#0B0C12"/>
+
+    <!-- Top Bar -->
+    <rect x="20" y="20" width="746" height="56" rx="16" fill="#12141F"/>
+    <text x="48" y="54" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">RailTrack Live</text>
+    <rect x="196" y="36" width="136" height="24" rx="12" fill="#2E1065"/>
+    <circle cx="212" cy="48" r="4" fill="#5EEAD4"/>
+    <text x="224" y="52" font-family="monospace" font-size="10" fill="#E9D5FF">GPS SYNC · 3G OK</text>
+    <text x="738" y="52" text-anchor="end" font-family="monospace" font-size="11" fill="#5EEAD4">TRAIN #20171 · ON TIME</text>
+
+    <!-- Live Corridor Map Canvas -->
+    <rect x="44" y="96" width="698" height="310" rx="16" fill="#0F111A" stroke="#222536"/>
+    <!-- Subtle Radar Grid -->
+    <line x1="44" y1="174" x2="742" y2="174" stroke="#191C2A" stroke-width="1"/>
+    <line x1="44" y1="252" x2="742" y2="252" stroke="#191C2A" stroke-width="1"/>
+    <line x1="44" y1="330" x2="742" y2="330" stroke="#191C2A" stroke-width="1"/>
+    <line x1="218" y1="96" x2="218" y2="406" stroke="#191C2A" stroke-width="1"/>
+    <line x1="393" y1="96" x2="393" y2="406" stroke="#191C2A" stroke-width="1"/>
+    <line x1="568" y1="96" x2="568" y2="406" stroke="#191C2A" stroke-width="1"/>
+
+    <!-- Glowing Railway Route Line -->
+    <path d="M104,330 Q230,275 340,256 T538,200 T680,152" fill="none" stroke="#B890FF" stroke-width="5" stroke-linecap="round"/>
+    <path d="M104,330 Q230,275 340,256 T538,200" fill="none" stroke="#5EEAD4" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- Station Nodes -->
+    <circle cx="104" cy="330" r="8" fill="#5EEAD4"/>
+    <text x="104" y="356" text-anchor="middle" font-family="monospace" font-size="10" fill="#E2E8F0">BHOPAL JN</text>
+
+    <circle cx="340" cy="256" r="8" fill="#5EEAD4"/>
+    <text x="340" y="282" text-anchor="middle" font-family="monospace" font-size="10" fill="#E2E8F0">JHANSI</text>
+
+    <!-- Live Moving Train Pulse -->
+    <circle cx="538" cy="200" r="18" fill="#5EEAD4" opacity="0.22"/>
+    <circle cx="538" cy="200" r="9" fill="#5EEAD4" stroke="#FFFFFF" stroke-width="2.5"/>
+    <rect x="466" y="150" width="144" height="32" rx="8" fill="#181B29" stroke="#5EEAD4"/>
+    <text x="538" y="170" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#FFFFFF">132 KM/H · ETA 14M</text>
+
+    <circle cx="680" cy="152" r="8" fill="#B890FF"/>
+    <text x="680" y="178" text-anchor="middle" font-family="monospace" font-size="10" fill="#C4B5FD">NEW DELHI</text>
+
+    <!-- Bottom Telemetry Cards -->
+    <rect x="44" y="426" width="220" height="162" rx="14" fill="#141724" stroke="#25293C"/>
+    <text x="64" y="454" font-family="monospace" font-size="9" fill="#94A3B8">NEXT PLATFORM</text>
+    <text x="64" y="494" font-family="system-ui, sans-serif" font-size="30" font-weight="700" fill="#FFFFFF">PF-04</text>
+    <text x="64" y="522" font-family="monospace" font-size="10" fill="#5EEAD4">AGRA CANTT · 14 MIN</text>
+    <text x="64" y="564" font-family="monospace" font-size="9" fill="#64748B">AUTO-BROADCAST ACTIVE</text>
+
+    <rect x="282" y="426" width="220" height="162" rx="14" fill="#141724" stroke="#25293C"/>
+    <text x="302" y="454" font-family="monospace" font-size="9" fill="#94A3B8">SEAT CONCURRENCY</text>
+    <text x="302" y="494" font-family="system-ui, sans-serif" font-size="30" font-weight="700" fill="#B890FF">0 Locks</text>
+    <text x="302" y="522" font-family="monospace" font-size="10" fill="#C4B5FD">ATOMIC TX VERIFIED</text>
+    <text x="302" y="564" font-family="monospace" font-size="9" fill="#64748B">48 SEATS OPEN · C4</text>
+
+    <rect x="520" y="426" width="222" height="162" rx="14" fill="#141724" stroke="#25293C"/>
+    <text x="540" y="454" font-family="monospace" font-size="9" fill="#94A3B8">PAYLOAD BUDGET</text>
+    <text x="540" y="494" font-family="system-ui, sans-serif" font-size="30" font-weight="700" fill="#7B9EFF">94 KB</text>
+    <text x="540" y="522" font-family="monospace" font-size="10" fill="#93C5FD">3G CORRIDOR READY</text>
+    <text x="540" y="564" font-family="monospace" font-size="9" fill="#64748B">OFFLINE QR CACHED</text>
+  </g>
+
+  <!-- Right Smartphone 1: Interactive Coach Seat Map -->
+  <g filter="url(#devShadow)" transform="translate(946, 174)">
+    <rect width="268" height="538" rx="40" fill="#14151C" stroke="#3E4252" stroke-width="3"/>
+    <rect x="14" y="14" width="240" height="510" rx="28" fill="#0F111A"/>
+    <rect x="94" y="24" width="80" height="16" rx="8" fill="#050609"/>
+
+    <text x="34" y="68" font-family="monospace" font-size="10" fill="#B890FF">COACH C4 · CHAIR CAR</text>
+    <text x="34" y="92" font-family="system-ui, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF">Select Your Seat</text>
+
+    <!-- Seat Grid Rows -->
+    <g transform="translate(36, 118)">
+      <!-- Row 1 -->
+      <rect x="0" y="0" width="38" height="36" rx="8" fill="#1F2436"/>
+      <rect x="46" y="0" width="38" height="36" rx="8" fill="#1F2436"/>
+      <rect x="112" y="0" width="38" height="36" rx="8" fill="#5EEAD4"/>
+      <text x="131" y="23" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#09090B">14W</text>
+      <rect x="158" y="0" width="38" height="36" rx="8" fill="#B890FF"/>
+      <text x="177" y="23" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#09090B">15A</text>
+
+      <!-- Row 2 -->
+      <rect x="0" y="48" width="38" height="36" rx="8" fill="#2A3046" stroke="#7B9EFF"/>
+      <rect x="46" y="48" width="38" height="36" rx="8" fill="#1F2436"/>
+      <rect x="112" y="48" width="38" height="36" rx="8" fill="#1F2436"/>
+      <rect x="158" y="48" width="38" height="36" rx="8" fill="#2A3046" stroke="#7B9EFF"/>
+
+      <!-- Row 3 -->
+      <rect x="0" y="96" width="38" height="36" rx="8" fill="#1F2436"/>
+      <rect x="46" y="96" width="38" height="36" rx="8" fill="#2A3046" stroke="#7B9EFF"/>
+      <rect x="112" y="96" width="38" height="36" rx="8" fill="#2A3046" stroke="#7B9EFF"/>
+      <rect x="158" y="96" width="38" height="36" rx="8" fill="#1F2436"/>
+
+      <!-- Row 4 -->
+      <rect x="0" y="144" width="38" height="36" rx="8" fill="#2A3046" stroke="#7B9EFF"/>
+      <rect x="46" y="144" width="38" height="36" rx="8" fill="#2A3046" stroke="#7B9EFF"/>
+      <rect x="112" y="144" width="38" height="36" rx="8" fill="#1F2436"/>
+      <rect x="158" y="144" width="38" height="36" rx="8" fill="#1F2436"/>
+    </g>
+
+    <!-- Selected Seat Summary & Confirm Button -->
+    <rect x="30" y="344" width="208" height="72" rx="14" fill="#181C2B"/>
+    <text x="46" y="368" font-family="monospace" font-size="9" fill="#94A3B8">LOCKED SEATS · 04:58</text>
+    <text x="46" y="396" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">C4 · 14W, 15A (₹1,420)</text>
+
+    <rect x="30" y="432" width="208" height="44" rx="22" fill="#5EEAD4"/>
+    <text x="134" y="459" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#09090B">ISSUE QR BOARDING PASS</text>
+  </g>
+
+  <!-- Right Smartphone 2: Digital Offline QR Boarding Pass -->
+  <g filter="url(#devShadow)" transform="translate(1248, 258)">
+    <rect width="248" height="492" rx="38" fill="#14151C" stroke="#3E4252" stroke-width="3"/>
+    <rect x="12" y="12" width="224" height="468" rx="28" fill="#F8F7F4"/>
+    <rect x="86" y="22" width="76" height="14" rx="7" fill="#09090B"/>
+
+    <rect x="26" y="54" width="196" height="74" rx="14" fill="#09090B"/>
+    <text x="40" y="78" font-family="monospace" font-size="9" fill="#5EEAD4">BOARDING PASS · PNR 8412</text>
+    <text x="40" y="106" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">BPL → NDLS</text>
+
+    <!-- Stylized Crisp QR Pass -->
+    <rect x="48" y="150" width="152" height="152" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+    <g fill="#09090B" transform="translate(66, 168)">
+      <rect x="0" y="0" width="32" height="32" rx="4"/>
+      <rect x="6" y="6" width="20" height="20" fill="#FFFFFF"/>
+      <rect x="11" y="11" width="10" height="10"/>
+
+      <rect x="84" y="0" width="32" height="32" rx="4"/>
+      <rect x="90" y="6" width="20" height="20" fill="#FFFFFF"/>
+      <rect x="95" y="11" width="10" height="10"/>
+
+      <rect x="0" y="84" width="32" height="32" rx="4"/>
+      <rect x="6" y="90" width="20" height="20" fill="#FFFFFF"/>
+      <rect x="11" y="95" width="10" height="10"/>
+
+      <rect x="44" y="4" width="12" height="12"/>
+      <rect x="62" y="16" width="12" height="24"/>
+      <rect x="44" y="44" width="28" height="28" rx="4" fill="#5A2FC4"/>
+      <rect x="84" y="48" width="14" height="14"/>
+      <rect x="102" y="64" width="14" height="22"/>
+      <rect x="44" y="84" width="18" height="14"/>
+      <rect x="74" y="92" width="16" height="24"/>
+      <rect x="98" y="98" width="18" height="18"/>
+    </g>
+
+    <text x="124" y="334" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#09090B">COACH C4 · SEAT 14W</text>
+    <text x="124" y="354" text-anchor="middle" font-family="monospace" font-size="9" fill="#6B7280">OFFLINE VERIFIED · PLATFORM 4</text>
+
+    <rect x="34" y="384" width="180" height="58" rx="14" fill="#EDE9FE"/>
+    <text x="124" y="408" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#5A2FC4">LIVE STATUS</text>
+    <text x="124" y="428" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#09090B">On Schedule · 05:40 PM</text>
+  </g>
+</svg>

@@ -1,111 +1,294 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+@import "tailwindcss";
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+/* Self-Hosted Fonts bundled locally in /public/fonts/ */
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/Geist-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
-body {
-  margin: 0;
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/Geist-Medium.woff2") format("woff2");
   font-weight: 500;
-  color: var(--text-h);
+  font-style: normal;
+  font-display: swap;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/Geist-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/GeistMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
-p {
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/GeistMono-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Pixel";
+  src: url("/fonts/GeistPixel-Square.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Geist", system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-pixel: "Geist Pixel", "Geist Mono", monospace;
+}
+
+:root {
+  --bg-warm-grey: #f0efee;
+  --surface-off-white: #f3f1ec;
+  --bg-black: #000000;
+  --accent-blue: #7b9eff;
+  --accent-purple: #b890ff;
+  --accent-purple-deep: #5a2fc4;
+  --accent-coral: #ff786f;
+}
+
+html,
+body {
+  background-color: var(--bg-warm-grey);
+  color: #09090b;
+  font-family: var(--font-sans);
   margin: 0;
+  padding: 0;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+.font-pixel {
+  font-family: var(--font-pixel);
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0c;
+}
+::-webkit-scrollbar-thumb {
+  background: #3a3a44;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-purple);
+}
+
+/* Live CSS Scene Animations for Folding Cards & Hover Micro-Scenes */
+@keyframes wireMorph {
+  0%, 100% {
+    transform: perspective(600px) rotateX(48deg) rotateZ(0deg) scale(1);
+    border-radius: 0px;
+  }
+  50% {
+    transform: perspective(600px) rotateX(22deg) rotateZ(45deg) scale(1.08);
+    border-radius: 24px;
+  }
+}
+
+@keyframes barSweep {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes keyBounce {
+  0%, 70%, 100% {
+    transform: translateY(0);
+    box-shadow: 0 7px 0 #18181b;
+  }
+  35% {
+    transform: translateY(5px);
+    box-shadow: 0 2px 0 #18181b;
+  }
+}
+
+@keyframes deviceMorph {
+  0%, 18% {
+    width: 248px;
+    height: 152px;
+    border-radius: 10px;
+  }
+  36%, 56% {
+    width: 158px;
+    height: 192px;
+    border-radius: 16px;
+  }
+  74%, 92% {
+    width: 96px;
+    height: 192px;
+    border-radius: 22px;
+  }
+  100% {
+    width: 248px;
+    height: 152px;
+    border-radius: 10px;
+  }
+}
+
+@keyframes crtRefreshBar {
+  0% {
+    transform: translateY(-20vh);
+  }
+  100% {
+    transform: translateY(115vh);
+  }
+}
+
+.anim-wire-morph {
+  animation: wireMorph 6.5s ease-in-out infinite;
+}
+
+.anim-bar-sweep {
+  animation: barSweep 1.6s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+.anim-key-bounce {
+  animation: keyBounce 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.anim-device-morph {
+  animation: deviceMorph 6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.anim-crt-refresh {
+  animation: crtRefreshBar 7.2s linear infinite;
+}
+
+@keyframes mascotFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-3px) rotate(-2deg);
+  }
+}
+
+@keyframes eqBar {
+  0%, 100% {
+    height: 5px;
+  }
+  50% {
+    height: 16px;
+  }
+}
+
+@keyframes scrollCue {
+  0%, 100% {
+    transform: translateY(0px);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(4px);
+    opacity: 1;
+  }
+}
+
+@keyframes blinkCursor {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.anim-mascot-float {
+  animation: mascotFloat 3.4s ease-in-out infinite;
+}
+
+.anim-eq-bar {
+  animation: eqBar 0.85s ease-in-out infinite;
+}
+
+.anim-scroll-cue {
+  animation: scrollCue 1.8s ease-in-out infinite;
+}
+
+@keyframes megaIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.anim-mega-in {
+  animation: megaIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.anim-blink-cursor {
+  animation: blinkCursor 1s steps(1) infinite;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Phosphor RGB aperture dot grid & horizontal scanlines */
+.crt-scanlines {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.24) 0px,
+      rgba(0, 0, 0, 0.24) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 0, 0, 0.045) 0px,
+      rgba(0, 255, 0, 0.045) 1px,
+      rgba(0, 120, 255, 0.045) 2px,
+      transparent 3px
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-wire-morph,
+  .anim-bar-sweep,
+  .anim-key-bounce,
+  .anim-device-morph,
+  .anim-crt-refresh,
+  .anim-mascot-float,
+  .anim-eq-bar,
+  .anim-scroll-cue,
+  .anim-blink-cursor {
+    animation: none !important;
+  }
 }
