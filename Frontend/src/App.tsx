@@ -20,6 +20,7 @@ import { EndlessStrip } from './components/Library/EndlessStrip'
 import { ScrollToTopButton } from './components/ScrollToTopButton'
 import { EnterTransitionOverlay } from './components/EnterTransitionOverlay'
 import { IndiaEasterEggs } from './components/IndiaEasterEggs'
+import { NutzyChatbot } from './components/NutzyChatbot'
 import { AboutPage } from './pages/AboutPage'
 import { ServicesOverviewPage } from './pages/ServicesOverviewPage'
 import { ServiceDetailPage } from './pages/ServiceDetailPage'
@@ -334,12 +335,23 @@ export function App() {
         onComplete={() => setTransitionActive(false)}
       />
 
-      {/* Quick Back-to-Top Floating Button (hidden inside CRT Library) */}
+      {/* Quick Back-to-Top Floating Button (stacked cleanly above Nutzy AI Chatbot) */}
       {!isLibrary && (
         <ScrollToTopButton
           onScrollTop={() => {
             window.scrollTo({ top: 0, behavior: 'smooth' })
           }}
+        />
+      )}
+
+      {/* Interactive Nutzy AI Studio Chatbot (EN / Hindi, live actions & WhatsApp handoff) */}
+      {!isLibrary && (
+        <NutzyChatbot
+          currentPath={path}
+          onNavigatePath={navigatePath}
+          onStartProject={openSignUp}
+          onOpenLibrary={openLibraryAt}
+          onScrollToEstimator={() => scrollToHomeSection('#brand')}
         />
       )}
 
