@@ -183,7 +183,7 @@ export function CommandPalette({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search NutzyCraft India works, services, pricing..."
-            className="flex-1 bg-transparent text-sm text-white placeholder:text-zinc-500 focus:outline-none"
+            className="flex-1 min-w-0 bg-transparent text-base sm:text-sm text-white placeholder:text-zinc-500 focus:outline-none"
           />
           <button
             type="button"

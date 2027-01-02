@@ -242,12 +242,12 @@ export function Hero({
     <section
       ref={scrollWrapRef}
       id="hero"
-      className={`relative w-full bg-[#F0EFEE] ${reducedMotion ? 'h-screen' : 'h-[260vh]'}`}
+      className={`relative w-full bg-[#F0EFEE] ${reducedMotion ? 'h-dvh' : 'h-[210svh] sm:h-[260vh]'}`}
     >
-      <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#F0EFEE]">
+      <div className="sticky top-0 h-dvh w-full overflow-hidden bg-[#F0EFEE]">
         {/* Refined Indian Jaali Architectural Corner Lattice (Zero Runtime CPU) */}
-        <JaaliLatticeOverlay className="absolute -top-20 -left-20 z-0 h-[340px] w-[340px] opacity-75" />
-        <JaaliLatticeOverlay className="absolute -top-20 -right-20 z-0 h-[340px] w-[340px] opacity-75 rotate-45" />
+        <JaaliLatticeOverlay className="absolute -top-20 -left-20 z-0 h-[240px] w-[240px] sm:h-[340px] sm:w-[340px] opacity-75" />
+        <JaaliLatticeOverlay className="absolute -top-20 -right-20 z-0 h-[240px] w-[240px] sm:h-[340px] sm:w-[340px] opacity-75 rotate-45" />
 
         {/* Three.js Canvas Mount OR Static Fallback */}
         {webglReady ? (
@@ -279,11 +279,11 @@ export function Hero({
         {/* MINIMAL ANIMATED BOTTOM HERO BAR (Updated via ref -> 0 React re-renders!) */}
         <div
           ref={bottomBarRef}
-          className="absolute bottom-5 sm:bottom-7 inset-x-5 sm:inset-x-8 z-20 will-change-transform"
+          className="absolute bottom-3 sm:bottom-7 inset-x-3.5 sm:inset-x-8 z-20 pb-[env(safe-area-inset-bottom)] will-change-transform"
         >
-          <div className="mx-auto max-w-6xl flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="mx-auto max-w-6xl flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 sm:gap-4">
             {/* LEFT: Floating Mascot (5× click = Namaste Easter Egg!) + Tagline + 360° Spin */}
-            <div className="flex items-center gap-3.5">
+            <div className="flex items-center gap-2.5 sm:gap-3.5 pr-16 sm:pr-0">
               <button
                 type="button"
                 onClick={() => {
@@ -305,7 +305,7 @@ export function Hero({
                 }}
                 title="Tap Nutzy 5× for a Bhopal surprise!"
                 aria-label="NutzyCraft Mascot"
-                className={`h-14 w-14 sm:h-16 sm:w-16 shrink-0 cursor-pointer transition-transform duration-300 ${
+                className={`h-11 w-11 sm:h-16 sm:w-16 shrink-0 cursor-pointer transition-transform duration-300 ${
                   mascotPop ? 'scale-115 -rotate-6' : 'hover:scale-108'
                 }`}
               >
@@ -316,13 +316,15 @@ export function Hero({
                 />
               </button>
 
-              <div>
-                <div className="mb-1 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-600">
-                  <TirangaHairline className="w-6 h-[2.5px]" />
-                  <span>{t('नमस्ते · BHOPAL, INDIA', 'नमस्ते · भोपाल, भारत')}</span>
+              <div className="min-w-0">
+                <div className="mb-0.5 sm:mb-1 inline-flex items-center gap-1.5 sm:gap-2 font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.14em] sm:tracking-[0.16em] text-zinc-600">
+                  <TirangaHairline className="w-5 sm:w-6 h-[2px] sm:h-[2.5px] shrink-0" />
+                  <span className="truncate">
+                    {t('नमस्ते · BHOPAL, INDIA', 'नमस्ते · भोपाल, भारत')}
+                  </span>
                 </div>
 
-                <p className="text-[18px] sm:text-[21px] font-semibold leading-[1.18] tracking-[-0.02em] text-[#09090B]">
+                <p className="text-[16px] sm:text-[21px] font-semibold leading-[1.15] sm:leading-[1.18] tracking-[-0.02em] text-[#09090B]">
                   {isHi ? (
                     <>
                       ऐसे IT सिस्टम जो
@@ -338,8 +340,8 @@ export function Hero({
                   )}
                 </p>
 
-                <div className="mt-1.5 flex items-center gap-2.5">
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#5A2FC4] font-medium">
+                <div className="mt-1 sm:mt-1.5 flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] text-[#5A2FC4] font-medium">
                     <span>{capabilityTicker[tickerIdx]}</span>
                     <span className="inline-block h-2.5 w-1 bg-[#5A2FC4] anim-blink-cursor" />
                   </span>
@@ -347,7 +349,7 @@ export function Hero({
                   <button
                     type="button"
                     onClick={handleDemoSpin}
-                    className="inline-flex items-center gap-1 rounded-full border border-black/15 bg-[#F3F1EC]/90 hover:border-black px-2.5 py-0.5 font-mono text-[10px] text-zinc-700 hover:text-black transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1 rounded-full border border-black/15 bg-[#F3F1EC]/90 hover:border-black px-2 sm:px-2.5 py-0.5 font-mono text-[9px] sm:text-[10px] text-zinc-700 hover:text-black transition-colors cursor-pointer"
                   >
                     <RotateCw
                       className={`h-2.5 w-2.5 ${spinning ? 'animate-spin text-[#5A2FC4]' : ''}`}
@@ -371,17 +373,17 @@ export function Hero({
             </button>
 
             {/* RIGHT: Channel Indicator + 7-Bar Selector + Tactile Keycaps */}
-            <div className="flex flex-col items-start sm:items-end gap-2">
-              <div className="flex items-center gap-2 font-mono text-[11px] text-zinc-700">
+            <div className="flex flex-col items-start sm:items-end gap-1.5 sm:gap-2 w-full sm:w-auto">
+              <div className="flex items-center gap-2 font-mono text-[10px] sm:text-[11px] text-zinc-700">
                 <span
-                  className="h-2 w-2 rounded-full"
+                  className="h-2 w-2 rounded-full shrink-0"
                   style={{ backgroundColor: activeWork.accent }}
                 />
                 <span className="font-medium text-black">
                   {activeWork.index}/0{STUDIO_WORKS.length}
                 </span>
                 <span className="text-zinc-400">·</span>
-                <span>{activeWork.title}</span>
+                <span className="truncate">{activeWork.title}</span>
               </div>
 
               <div className="flex items-center gap-1 w-full sm:w-[210px]">
@@ -394,7 +396,7 @@ export function Hero({
                       onClick={() => handleJumpSlide(idx)}
                       title={w.title}
                       aria-label={`Switch CRT to ${w.title}`}
-                      className="h-1 rounded-full transition-all duration-300 cursor-pointer"
+                      className="h-1.5 sm:h-1 rounded-full transition-all duration-300 cursor-pointer"
                       style={{
                         flex: isCurrent ? 2.4 : 1,
                         backgroundColor: isCurrent ? w.accent : 'rgba(9,9,11,0.16)',
@@ -404,7 +406,7 @@ export function Hero({
                 })}
               </div>
 
-              <div className="grid grid-cols-[44px_106px_44px] gap-1.5">
+              <div className="grid grid-cols-[44px_1fr_44px] sm:grid-cols-[44px_106px_44px] gap-1.5 w-full sm:w-auto">
                 <button
                   type="button"
                   onClick={() => triggerAction('prev')}
@@ -452,7 +454,7 @@ export function Hero({
         <div
           ref={stageBadgeRef}
           style={{ opacity: 0 }}
-          className="pointer-events-none absolute top-24 left-1/2 -translate-x-1/2 z-20 rounded-full font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-700 bg-[#F3F1EC]/90 backdrop-blur px-3.5 py-1 border border-black/10"
+          className="pointer-events-none absolute top-[68px] sm:top-24 left-1/2 -translate-x-1/2 z-20 rounded-full font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-700 bg-[#F3F1EC]/90 backdrop-blur px-3.5 py-1 border border-black/10 whitespace-nowrap"
         >
           360° STUDIO VIEW
         </div>

@@ -395,7 +395,7 @@ export function IndiaEasterEggs({
         <canvas
           ref={canvasRef}
           aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-[140] h-screen w-screen"
+          className="pointer-events-none fixed inset-0 z-[140] h-dvh w-screen"
         />
       )}
 
@@ -482,7 +482,7 @@ export function IndiaEasterEggs({
 
       {/* 4. Interactive Bhopal Cutting Chai Fuel Mini-Widget (bottom-left) */}
       {chaiOpen && (
-        <div className="fixed bottom-6 left-5 z-[115] w-[285px] rounded-2xl bg-[#0C0D12]/95 text-[#F3F1EC] border border-[#FF9933]/35 p-4 shadow-[0_20px_60px_rgba(0,0,0,0.65)] backdrop-blur-xl">
+        <div className="fixed bottom-4 sm:bottom-6 left-3.5 sm:left-5 z-[115] w-[min(calc(100vw-5.5rem),285px)] rounded-2xl bg-[#0C0D12]/95 text-[#F3F1EC] border border-[#FF9933]/35 p-3.5 sm:p-4 shadow-[0_20px_60px_rgba(0,0,0,0.65)] backdrop-blur-xl">
           <div className="flex items-start justify-between gap-2">
             <div className="flex items-center gap-2">
               <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#FF9933]/18 text-[#FF9933] border border-[#FF9933]/30">
@@ -703,7 +703,7 @@ export function IndiaEasterEggs({
 
       {/* Sleek Non-Blocking Discovery Toast (Bottom Center) */}
       {activeToast && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[140] w-[min(92vw,410px)] rounded-2xl bg-[#0B0C11]/95 text-[#F3F1EC] border border-white/18 px-4 py-3 shadow-[0_20px_50px_rgba(0,0,0,0.65)] backdrop-blur-xl flex items-center justify-between gap-3">
+        <div className="fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-[140] w-[min(92vw,410px)] rounded-2xl bg-[#0B0C11]/95 text-[#F3F1EC] border border-white/18 px-3.5 sm:px-4 py-3 shadow-[0_20px_50px_rgba(0,0,0,0.65)] backdrop-blur-xl flex items-center justify-between gap-3">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               <span

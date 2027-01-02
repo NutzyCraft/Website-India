@@ -60,15 +60,15 @@ export class ComputerScene {
 
     const width = container.clientWidth || window.innerWidth
     const height = container.clientHeight || window.innerHeight
-    const isPortrait = width < 768
+    const stage = this.getResponsiveStage(width, height)
 
     this.camera = new THREE.PerspectiveCamera(
-      isPortrait ? 45 : 34,
+      stage.fov,
       width / height,
       0.08,
       60,
     )
-    this.camera.position.set(0, 0.16, isPortrait ? 8.8 : 7.15)
+    this.camera.position.set(0, 0.16, stage.baseZ)
 
     this.renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -87,7 +87,7 @@ export class ComputerScene {
     // 1. Live CRT Screen Canvas + Procedural Computer Model
     this.screenCanvas = new ScreenCanvas()
     this.model = new ComputerModel(this.screenCanvas.texture)
-    this.model.group.position.set(0, isPortrait ? 0.42 : 0.22, 0)
+    this.model.group.position.set(0, stage.baseModelY, 0)
     this.scene.add(this.model.group)
 
     // 2. Soft 3-Point Studio Lighting + Ground Contact Shadow + Brand Studio Backdrop Wall
@@ -101,6 +101,24 @@ export class ComputerScene {
     // 4. Interaction & Resize Handlers
     this.bindEvents()
     this.animate()
+  }
+
+  private getResponsiveStage(width: number, height: number): {
+    fov: number
+    baseZ: number
+    baseModelY: number
+  } {
+    const aspect = width / Math.max(1, height)
+    if (width < 640) {
+      // Narrow portrait phones: raise monitor into upper-middle stage above mobile HUD
+      const baseZ = aspect < 0.48 ? 10.2 : aspect < 0.56 ? 9.5 : 8.9
+      const baseModelY = height < 700 ? 0.92 : 0.84
+      return { fov: 45, baseZ, baseModelY }
+    }
+    if (width < 768) {
+      return { fov: 42, baseZ: 8.6, baseModelY: 0.52 }
+    }
+    return { fov: 34, baseZ: 7.15, baseModelY: 0.22 }
   }
 
   private setupLighting(): void {
@@ -232,7 +250,7 @@ export class ComputerScene {
         distanceExponent: 1.5,
         thickness: 0.6,
         scale: 1.0,
-        samples: 6,
+        samples: width < 768 ? 4 : 6,
       })
       gtaoPass.blendIntensity = 0.42
       composer.addPass(gtaoPass)
@@ -251,6 +269,7 @@ export class ComputerScene {
     const dom = this.renderer.domElement
 
     const onPointerMove = (e: PointerEvent) => {
+      if (e.pointerType === 'touch') return
       const rect = dom.getBoundingClientRect()
       const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1
       const ny = -((e.clientY - rect.top) / rect.height) * 2 + 1
@@ -290,13 +309,13 @@ export class ComputerScene {
     const onResize = () => {
       const w = this.container.clientWidth || window.innerWidth
       const h = this.container.clientHeight || window.innerHeight
-      const isPortrait = w < 768
-      this.camera.fov = isPortrait ? 45 : 34
+      const stage = this.getResponsiveStage(w, h)
+      this.camera.fov = stage.fov
       this.camera.aspect = w / h
       this.camera.updateProjectionMatrix()
       this.renderer.setSize(w, h)
       this.composer?.setSize(w, h)
-      this.model.group.position.y = isPortrait ? 0.42 : 0.22
+      this.model.group.position.y = stage.baseModelY
     }
 
     // Pause WebGL rendering automatically whenever Hero scrolls out of view!
@@ -377,9 +396,8 @@ export class ComputerScene {
     this.model.update(dt)
 
     const w = this.container.clientWidth || window.innerWidth
-    const isPortrait = w < 768
-    const baseZ = isPortrait ? 8.8 : 7.15
-    const baseModelY = isPortrait ? 0.42 : 0.22
+    const h = this.container.clientHeight || window.innerHeight
+    const { baseZ, baseModelY } = this.getResponsiveStage(w, h)
 
     // Silky frame-rate-independent scroll damping for liquid 60/120fps choreography
     this.smoothScroll +=

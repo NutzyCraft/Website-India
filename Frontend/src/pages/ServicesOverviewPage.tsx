@@ -62,9 +62,9 @@ export function ServicesOverviewPage({
       : SERVICES_CATALOG.filter((s) => s.group === filter)
 
   return (
-    <div className="min-h-screen bg-[#F0EFEE] text-[#09090B] pt-28">
+    <div className="min-h-screen bg-[#F0EFEE] text-[#09090B] pt-20 sm:pt-28">
       {/* Page Hero */}
-      <section className="px-6 sm:px-10 pb-16 border-b border-black/10">
+      <section className="px-4 sm:px-10 pb-12 sm:pb-16 border-b border-black/10">
         <div className="max-w-6xl mx-auto">
           <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500 mb-4">
             <button
@@ -78,9 +78,9 @@ export function ServicesOverviewPage({
             <span className="text-black">{t('Services', 'सेवाएं')}</span>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-end">
             <div className="lg:col-span-8">
-              <h1 className="text-4xl sm:text-6xl font-semibold tracking-[-0.04em] leading-[1.08]">
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.04em] leading-[1.08]">
                 {t(
                   'Engineering & AI built for every stage of your business.',
                   'आपके बिज़नेस के हर चरण के लिए इंजीनियरिंग और AI सेवाएं।',
@@ -126,8 +126,8 @@ export function ServicesOverviewPage({
       </section>
 
       {/* Services Grid */}
-      <section className="px-6 sm:px-10 py-16 border-b border-black/10">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <section className="px-4 sm:px-10 py-12 sm:py-16 border-b border-black/10">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {filtered.map((service) => (
             <article
               key={service.slug}
@@ -135,7 +135,7 @@ export function ServicesOverviewPage({
                 soundEngine.playHoverTick()
                 onNavigatePath(`/services/${service.slug}`)
               }}
-              className="group bg-[#F3F1EC] border border-black/15 hover:border-black p-6 flex flex-col justify-between gap-6 transition-all hover:-translate-y-1 hover:shadow-[8px_8px_0_#000000] cursor-pointer"
+              className="group bg-[#F3F1EC] border border-black/15 hover:border-black p-5 sm:p-6 flex flex-col justify-between gap-5 sm:gap-6 transition-all hover:-translate-y-1 sm:hover:shadow-[8px_8px_0_#000000] cursor-pointer"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-5">

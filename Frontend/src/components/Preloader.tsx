@@ -79,7 +79,7 @@ export function Preloader({ onComplete, reducedMotion }: PreloaderProps) {
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 z-[100] flex flex-col justify-between bg-[#000000] text-[#F3F1EC] px-6 sm:px-10 py-8 transition-transform duration-[560ms] ease-[cubic-bezier(0.76,0,0.24,1)]"
+      className="fixed inset-0 z-[100] flex flex-col justify-between bg-[#000000] text-[#F3F1EC] px-4 sm:px-10 py-6 sm:py-8 transition-transform duration-[560ms] ease-[cubic-bezier(0.76,0,0.24,1)]"
       style={{
         transform:
           phase === 'climb'
@@ -90,10 +90,10 @@ export function Preloader({ onComplete, reducedMotion }: PreloaderProps) {
       }}
     >
       {/* Top pixel scramble header */}
-      <div className="flex items-center justify-between text-xs font-pixel tracking-widest text-[#B890FF]">
-        <span>BOOT://NUTZYCRAFT.INDIA</span>
+      <div className="flex items-center justify-between gap-2 text-[10px] sm:text-xs font-pixel tracking-widest text-[#B890FF]">
+        <span className="truncate">BOOT://NUTZYCRAFT.INDIA</span>
         <span className="hidden sm:inline text-[#7B9EFF] opacity-70">{gridLine}</span>
-        <span className="text-[#FF786F]">60HZ CRT</span>
+        <span className="text-[#FF786F] shrink-0">60HZ CRT</span>
       </div>
 
       {/* Center Geist Pixel decode + Floating Nutzy Mascot */}
@@ -123,11 +123,11 @@ export function Preloader({ onComplete, reducedMotion }: PreloaderProps) {
             </span>
           </div>
 
-          <div className="font-pixel text-[clamp(2.6rem,8.5vw,6.4rem)] leading-none tracking-tight text-[#F3F1EC]">
+          <div className="font-pixel text-[clamp(2.1rem,9.5vw,6.4rem)] leading-none tracking-tight text-[#F3F1EC]">
             {wordText}
           </div>
 
-          <p className="mt-4 font-pixel text-base sm:text-xl text-[#5EEAD4] tracking-wide">
+          <p className="mt-3 sm:mt-4 font-pixel text-sm sm:text-xl text-[#5EEAD4] tracking-wide">
             {tagText}
           </p>
         </div>

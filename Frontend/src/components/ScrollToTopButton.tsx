@@ -61,7 +61,7 @@ export function ScrollToTopButton({ onScrollTop }: ScrollToTopButtonProps) {
       }}
       aria-label="Scroll back to top"
       title="Back to top"
-      className={`fixed bottom-[86px] right-6 z-50 group flex h-11 w-11 items-center justify-center rounded-full bg-[#09090B]/92 text-[#F3F1EC] backdrop-blur-md shadow-[0_12px_32px_rgba(0,0,0,0.35)] border border-white/15 hover:bg-[#5A2FC4] transition-all duration-300 cursor-pointer ${
+      className={`fixed bottom-[82px] right-4 sm:bottom-[86px] sm:right-6 z-50 group flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-[#09090B]/92 text-[#F3F1EC] backdrop-blur-md shadow-[0_12px_32px_rgba(0,0,0,0.35)] border border-white/15 hover:bg-[#5A2FC4] transition-all duration-300 cursor-pointer ${
         visible
           ? 'opacity-100 translate-y-0 pointer-events-auto'
           : 'opacity-0 translate-y-5 pointer-events-none'

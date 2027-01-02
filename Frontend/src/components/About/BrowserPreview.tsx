@@ -59,10 +59,10 @@ export function BrowserPreview({
   return (
     <section
       ref={sectionRef}
-      className="relative w-full bg-[#F0EFEE] text-[#09090B] px-6 sm:px-10 py-24 sm:py-32 border-b border-black/10"
+      className="relative w-full bg-[#F0EFEE] text-[#09090B] px-4 sm:px-10 py-16 sm:py-32 border-b border-black/10"
     >
       <div className="max-w-6xl mx-auto">
-        <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-8 sm:mb-10">
           <div>
             <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">
               {t('03 // LIVE LIBRARY PREVIEW', '03 // लाइव लाइब्रेरी प्रीव्यू')}
@@ -106,12 +106,12 @@ export function BrowserPreview({
           </div>
 
           {/* Embedded CRT Mini-Viewport Auto-Scrolling Horizontally on Page Scroll */}
-          <div className="relative bg-[#000000] py-10 px-6 overflow-hidden">
+          <div className="relative bg-[#000000] py-7 sm:py-10 px-4 sm:px-6 overflow-hidden">
             <div className="crt-scanlines pointer-events-none absolute inset-0 opacity-60 z-20" />
 
             <div
               ref={trackRef}
-              className="flex gap-4 will-change-transform"
+              className="flex gap-3 sm:gap-4 will-change-transform"
             >
               {STUDIO_WORKS.map((work, idx) => (
                 <div
@@ -120,30 +120,30 @@ export function BrowserPreview({
                     soundEngine.playDiveSweep()
                     onOpenLibrary(idx)
                   }}
-                  className="shrink-0 flex gap-2.5 cursor-pointer group"
+                  className="shrink-0 flex gap-2 sm:gap-2.5 cursor-pointer group"
                 >
                   {/* Mini Dark Info Card */}
-                  <div className="w-[210px] h-[230px] bg-[#0B0B0D] border border-white/15 p-4 flex flex-col justify-between group-hover:border-[#B890FF] transition-colors">
-                    <div className="flex justify-between font-mono text-[9px] text-zinc-400">
-                      <span>{work.category}</span>
-                      <span>{work.date}</span>
+                  <div className="w-[172px] sm:w-[210px] h-[205px] sm:h-[230px] bg-[#0B0B0D] border border-white/15 p-3 sm:p-4 flex flex-col justify-between group-hover:border-[#B890FF] transition-colors">
+                    <div className="flex justify-between gap-1 font-mono text-[8.5px] sm:text-[9px] text-zinc-400">
+                      <span className="truncate">{work.category}</span>
+                      <span className="shrink-0">{work.date}</span>
                     </div>
                     <div>
-                      <div className="text-lg font-medium text-[#F3F1EC] tracking-tight">
+                      <div className="text-base sm:text-lg font-medium text-[#F3F1EC] tracking-tight">
                         {work.title}
                       </div>
-                      <p className="mt-1.5 font-mono text-[9px] leading-relaxed text-zinc-400 line-clamp-3">
+                      <p className="mt-1 sm:mt-1.5 font-mono text-[8.5px] sm:text-[9px] leading-relaxed text-zinc-400 line-clamp-3">
                         {work.brief}
                       </p>
                     </div>
-                    <div className="flex items-center justify-between font-mono text-[9px]">
+                    <div className="flex items-center justify-between font-mono text-[8.5px] sm:text-[9px]">
                       <span style={{ color: work.accent }}>{work.index} / 07</span>
                       <span className="text-zinc-500">{work.sprint}</span>
                     </div>
                   </div>
 
                   {/* Mini Editorial Light Contrast Card */}
-                  <div className="w-[175px] h-[230px] bg-[#F3F1EC] text-black p-4 flex flex-col justify-between">
+                  <div className="w-[138px] sm:w-[175px] h-[205px] sm:h-[230px] bg-[#F3F1EC] text-black p-3 sm:p-4 flex flex-col justify-between">
                     <span className="font-mono text-[9px] uppercase tracking-wider text-zinc-600">
                       {work.editorialTitle}
                     </span>

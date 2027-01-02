@@ -11,10 +11,10 @@ export function CareersPage({ onNavigatePath, onApplyRole }: CareersPageProps) {
   const { t } = useLanguage()
 
   return (
-    <div className="min-h-screen bg-[#F0EFEE] text-[#09090B] pt-28 pb-24 flex flex-col">
-      <div className="max-w-4xl mx-auto w-full px-6 sm:px-10 flex-1 flex flex-col">
+    <div className="min-h-screen bg-[#F0EFEE] text-[#09090B] pt-20 sm:pt-28 pb-16 sm:pb-24 flex flex-col">
+      <div className="max-w-4xl mx-auto w-full px-4 sm:px-10 flex-1 flex flex-col">
         {/* Breadcrumb */}
-        <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500 mb-10">
+        <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500 mb-8 sm:mb-10">
           <button
             type="button"
             onClick={() => onNavigatePath('/')}
@@ -27,7 +27,7 @@ export function CareersPage({ onNavigatePath, onApplyRole }: CareersPageProps) {
         </div>
 
         {/* Clean Honest Empty State */}
-        <div className="my-auto bg-[#F3F1EC] border-2 border-black shadow-[10px_10px_0_#000000] p-8 sm:p-14 text-center space-y-6">
+        <div className="my-auto bg-[#F3F1EC] border-2 border-black shadow-[5px_5px_0_#000000] sm:shadow-[10px_10px_0_#000000] p-6 sm:p-14 text-center space-y-5 sm:space-y-6">
           <img
             src="/images/nutzy-mascot-transparent.png"
             alt="NutzyCraft Mascot"

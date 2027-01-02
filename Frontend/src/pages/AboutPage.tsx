@@ -22,9 +22,9 @@ export function AboutPage({
   const { t } = useLanguage()
 
   return (
-    <div className="min-h-screen bg-[#F0EFEE] text-[#09090B] pt-20">
+    <div className="min-h-screen bg-[#F0EFEE] text-[#09090B] pt-16 sm:pt-20">
       {/* Intro Banner */}
-      <section className="px-6 sm:px-10 pt-12 pb-6">
+      <section className="px-4 sm:px-10 pt-8 sm:pt-12 pb-4 sm:pb-6">
         <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">
             <button

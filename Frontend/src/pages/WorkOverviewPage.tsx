@@ -40,9 +40,9 @@ export function WorkOverviewPage({
   })
 
   return (
-    <div className="min-h-screen bg-[#F0EFEE] text-[#09090B] pt-28 pb-20">
+    <div className="min-h-screen bg-[#F0EFEE] text-[#09090B] pt-20 sm:pt-28 pb-16 sm:pb-20">
       {/* Header */}
-      <section className="px-6 sm:px-10 pb-14 border-b border-black/10">
+      <section className="px-4 sm:px-10 pb-10 sm:pb-14 border-b border-black/10">
         <div className="max-w-6xl mx-auto">
           <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500 mb-4">
             <button
@@ -56,9 +56,9 @@ export function WorkOverviewPage({
             <span className="text-black">{t('Completed Work', 'पूर्ण प्रोजेक्ट्स')}</span>
           </div>
 
-          <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="flex flex-wrap items-end justify-between gap-5 sm:gap-6">
             <div>
-              <h1 className="text-4xl sm:text-6xl font-semibold tracking-[-0.04em] leading-[1.08]">
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.04em] leading-[1.08]">
                 {t(
                   '100+ projects shipped across 10+ countries.',
                   '10+ देशों में 100+ प्रोजेक्ट्स सफलतापूर्वक डिलीवर।',
@@ -115,8 +115,8 @@ export function WorkOverviewPage({
       </section>
 
       {/* Rich Editorial Case Studies Grid */}
-      <section className="px-6 sm:px-10 py-16">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <section className="px-4 sm:px-10 py-12 sm:py-16">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
           {filtered.map((work) => {
             const globalIdx = STUDIO_WORKS.findIndex((item) => item.id === work.id)
             return (
@@ -152,25 +152,25 @@ export function WorkOverviewPage({
                     </span>
                   </div>
 
-                  <div className="absolute bottom-3.5 left-4 right-4 flex items-end justify-between gap-3 text-white">
-                    <div>
-                      <div className="inline-flex items-center gap-1 font-mono text-[10px] text-zinc-300 mb-0.5">
-                        <MapPin className="h-3 w-3 text-[#5EEAD4]" />
-                        <span>{work.region}</span>
+                  <div className="absolute bottom-3 left-3.5 right-3.5 sm:bottom-3.5 sm:left-4 sm:right-4 flex items-end justify-between gap-2 sm:gap-3 text-white">
+                    <div className="min-w-0">
+                      <div className="inline-flex items-center gap-1 font-mono text-[9px] sm:text-[10px] text-zinc-300 mb-0.5">
+                        <MapPin className="h-3 w-3 shrink-0 text-[#5EEAD4]" />
+                        <span className="truncate">{work.region}</span>
                       </div>
-                      <h2 className="text-2xl sm:text-[26px] font-semibold tracking-tight leading-tight">
+                      <h2 className="text-xl sm:text-[26px] font-semibold tracking-tight leading-tight truncate">
                         {work.title}
                       </h2>
                     </div>
 
-                    <span className="shrink-0 rounded-full bg-white/95 text-black px-3 py-1 font-mono text-[10px] font-semibold shadow-sm">
+                    <span className="shrink-0 rounded-full bg-white/95 text-black px-2.5 sm:px-3 py-1 font-mono text-[9px] sm:text-[10px] font-semibold shadow-sm">
                       {work.startingSimilarInr}
                     </span>
                   </div>
                 </div>
 
                 {/* Detailed Case Study Card Body */}
-                <div className="p-6 flex-1 flex flex-col justify-between gap-5">
+                <div className="p-4 sm:p-6 flex-1 flex flex-col justify-between gap-4 sm:gap-5">
                   <div className="space-y-4">
                     {/* Client + Problem/Solution Summary */}
                     <div>
@@ -183,16 +183,16 @@ export function WorkOverviewPage({
                     </div>
 
                     {/* 3 Quantified Real Outcome KPIs */}
-                    <div className="grid grid-cols-3 gap-2 rounded-xl bg-white border border-black/10 p-3">
+                    <div className="grid grid-cols-3 gap-1.5 sm:gap-2 rounded-xl bg-white border border-black/10 p-2.5 sm:p-3">
                       {work.metrics.map((m, idx) => (
                         <div
                           key={m.label}
-                          className={idx > 0 ? 'border-l border-black/10 pl-2.5' : ''}
+                          className={`min-w-0 ${idx > 0 ? 'border-l border-black/10 pl-2 sm:pl-2.5' : ''}`}
                         >
-                          <div className="text-base sm:text-lg font-semibold tracking-tight text-black">
+                          <div className="text-sm sm:text-lg font-semibold tracking-tight text-black truncate">
                             {m.value}
                           </div>
-                          <div className="font-mono text-[9px] uppercase tracking-wider text-zinc-500 leading-tight mt-0.5">
+                          <div className="font-mono text-[8px] sm:text-[9px] uppercase tracking-wider text-zinc-500 leading-tight mt-0.5">
                             {m.label}
                           </div>
                         </div>
@@ -270,7 +270,7 @@ export function WorkOverviewPage({
         </div>
 
         {/* Bottom CTA */}
-        <div className="max-w-6xl mx-auto mt-14 rounded-2xl bg-[#09090B] text-[#F3F1EC] p-8 sm:p-10 flex flex-wrap items-center justify-between gap-6">
+        <div className="max-w-6xl mx-auto mt-10 sm:mt-14 rounded-2xl bg-[#09090B] text-[#F3F1EC] p-6 sm:p-10 flex flex-wrap items-center justify-between gap-5 sm:gap-6">
           <div>
             <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-widest text-[#5EEAD4]">
               <Sparkles className="h-3.5 w-3.5" />

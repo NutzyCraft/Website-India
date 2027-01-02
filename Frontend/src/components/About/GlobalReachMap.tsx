@@ -259,7 +259,7 @@ export function GlobalReachMap({ reducedMotion }: GlobalReachMapProps) {
   const activeNode = CLIENT_NODES.find((n) => n.id === activeId) ?? null
 
   return (
-    <section className="relative w-full bg-white text-[#09090B] px-6 sm:px-10 py-24 sm:py-32 border-b border-black/10 overflow-hidden">
+    <section className="relative w-full bg-white text-[#09090B] px-4 sm:px-10 py-16 sm:py-32 border-b border-black/10 overflow-hidden">
       {/* Soft top gradient wash matching crisp editorial tone */}
       <div
         aria-hidden="true"
@@ -268,14 +268,14 @@ export function GlobalReachMap({ reducedMotion }: GlobalReachMapProps) {
 
       <div className="relative z-10 max-w-6xl mx-auto">
         {/* Centered Header (matching reference composition) */}
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-          <div className="inline-flex items-center gap-2 font-mono text-xs sm:text-[13px] font-semibold text-[#5A2FC4] tracking-wide mb-4">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-14">
+          <div className="inline-flex items-center gap-2 font-mono text-xs sm:text-[13px] font-semibold text-[#5A2FC4] tracking-wide mb-3 sm:mb-4">
             <span>{t('Built in Sri Lanka', 'श्रीलंका में शुरू')}</span>
             <span className="text-zinc-300">×</span>
             <span>{t('Now in Bhopal, India', 'अब भोपाल, भारत में')}</span>
           </div>
 
-          <h2 className="text-4xl sm:text-6xl font-semibold tracking-[-0.04em] leading-[1.1] text-[#09090B]">
+          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.04em] leading-[1.1] text-[#09090B]">
             {isHi ? (
               <>
                 कोलंबो और भोपाल से,
@@ -356,6 +356,10 @@ export function GlobalReachMap({ reducedMotion }: GlobalReachMapProps) {
                     soundEngine.playHoverTick()
                   }}
                   onMouseLeave={() => setActiveId(null)}
+                  onClick={() => {
+                    soundEngine.playHoverTick()
+                    setActiveId((prev) => (prev === node.id ? null : node.id))
+                  }}
                   className="cursor-pointer"
                 >
                   {/* Base curved connection line */}

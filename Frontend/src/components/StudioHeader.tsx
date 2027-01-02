@@ -183,6 +183,16 @@ export function StudioHeader({
   const isWork = currentPath.startsWith('/work')
   const isCareers = currentPath === '/careers'
 
+  // Lock background page scroll when mobile navigation sheet is open
+  useEffect(() => {
+    if (!mobileOpen) return
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = prev
+    }
+  }, [mobileOpen])
+
   return (
     <>
       {/* Subtle frosted app backdrop dim when a mega-menu sheet is open */}
@@ -191,6 +201,15 @@ export function StudioHeader({
           aria-hidden="true"
           onClick={() => setOpenMenu(null)}
           className="hidden lg:block fixed inset-0 z-40 bg-black/22 backdrop-blur-[2px] transition-opacity duration-200"
+        />
+      )}
+
+      {/* Mobile navigation sheet backdrop */}
+      {mobileOpen && (
+        <div
+          aria-hidden="true"
+          onClick={() => setMobileOpen(false)}
+          className="lg:hidden fixed inset-0 z-40 bg-black/35 backdrop-blur-[2px]"
         />
       )}
 
@@ -209,23 +228,23 @@ export function StudioHeader({
                 : 'bg-[#F3F1EC]/90 border-black/10 text-[#09090B]'
           }`}
         >
-          <div className="mx-auto max-w-7xl h-16 px-4 sm:px-8 flex items-center justify-between gap-4">
+          <div className="mx-auto max-w-7xl h-14 sm:h-16 px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4">
             {/* LEFT: NutzyCraft India Brand Mark */}
             <button
               type="button"
               onClick={() => go('/')}
-              className="flex items-center gap-2.5 cursor-pointer group focus:outline-none"
+              className="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink-0 cursor-pointer group focus:outline-none"
             >
               <img
                 src="/images/nutzy-mascot-transparent.png"
                 alt="NutzyCraft"
-                className="h-9 w-9 object-contain anim-mascot-float group-hover:scale-110 transition-transform duration-300"
+                className="h-8 w-8 sm:h-9 sm:w-9 shrink-0 object-contain anim-mascot-float group-hover:scale-110 transition-transform duration-300"
               />
-              <span className="text-[17px] font-semibold tracking-tight">
+              <span className="text-[15px] sm:text-[17px] font-semibold tracking-tight whitespace-nowrap">
                 NutzyCraft
               </span>
               <span
-                className={`inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-md ${
+                className={`hidden sm:inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-md shrink-0 ${
                   useDarkChrome
                     ? 'bg-white/10 text-[#5EEAD4]'
                     : 'bg-[#5A2FC4]/10 text-[#5A2FC4]'
@@ -326,12 +345,12 @@ export function StudioHeader({
             </nav>
 
             {/* RIGHT: EN | हिन्दी Switcher + Animated Equalizer + Let's Talk Pill */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               {/* Sleek Bilingual Language Toggle Pill */}
               <div
                 role="group"
                 aria-label="Language switcher"
-                className={`inline-flex items-center rounded-full p-0.5 border font-mono text-[10px] transition-colors ${
+                className={`inline-flex items-center rounded-full p-0.5 border font-mono text-[10px] transition-colors shrink-0 ${
                   useDarkChrome
                     ? 'bg-white/[0.06] border-white/15'
                     : 'bg-black/[0.05] border-black/10'
@@ -340,7 +359,7 @@ export function StudioHeader({
                 <button
                   type="button"
                   onClick={() => setLang('en')}
-                  className={`px-2 py-1 rounded-full font-semibold transition-all cursor-pointer ${
+                  className={`px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-full font-semibold transition-all cursor-pointer ${
                     lang === 'en'
                       ? useDarkChrome
                         ? 'bg-[#F3F1EC] text-black shadow-xs'
@@ -353,7 +372,7 @@ export function StudioHeader({
                 <button
                   type="button"
                   onClick={() => setLang('hi')}
-                  className={`px-2 py-1 rounded-full font-semibold transition-all cursor-pointer ${
+                  className={`px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-full font-semibold transition-all cursor-pointer ${
                     lang === 'hi'
                       ? 'bg-[#FF9933] text-black shadow-xs'
                       : 'opacity-70 hover:opacity-100'
@@ -367,7 +386,7 @@ export function StudioHeader({
                 onClick={onToggleMute}
                 aria-label={muted ? 'Unmute audio' : 'Mute audio'}
                 title={muted ? 'Sound Muted' : 'Audio Synth Active'}
-                className={`flex h-9 w-9 items-center justify-center gap-[2.5px] rounded-full border transition-all cursor-pointer ${
+                className={`hidden sm:flex h-9 w-9 shrink-0 items-center justify-center gap-[2.5px] rounded-full border transition-all cursor-pointer ${
                   useDarkChrome
                     ? 'border-white/15 bg-white/5 hover:border-white/40'
                     : 'border-black/12 bg-white/80 hover:border-black/30'
@@ -396,9 +415,10 @@ export function StudioHeader({
                 onClick={() => {
                   soundEngine.playKeyClack()
                   setOpenMenu(null)
+                  setMobileOpen(false)
                   onStartProject()
                 }}
-                className={`group relative overflow-hidden h-10 px-5 rounded-full text-white text-xs sm:text-sm font-medium inline-flex items-center gap-2 transition-all active:scale-95 cursor-pointer shadow-sm ${
+                className={`group relative overflow-hidden h-8 sm:h-10 px-3 sm:px-5 rounded-full text-white text-[11px] sm:text-sm font-medium whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 sm:gap-2 transition-all active:scale-95 cursor-pointer shadow-sm ${
                   currentPath === '/contact'
                     ? 'bg-[#5A2FC4] ring-4 ring-[#5A2FC4]/20'
                     : 'bg-[#09090B] hover:bg-[#5A2FC4]'
@@ -409,7 +429,7 @@ export function StudioHeader({
                   className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/25 to-transparent"
                 />
                 <span>{t("Let's Talk", 'बात करें')}</span>
-                <Send className="h-3.5 w-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                <Send className="hidden min-[380px]:inline-block h-3 w-3 sm:h-3.5 sm:w-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </button>
 
               <button
@@ -419,7 +439,8 @@ export function StudioHeader({
                   setMobileOpen((v) => !v)
                 }}
                 aria-label="Toggle mobile menu"
-                className={`lg:hidden flex h-9 w-9 items-center justify-center rounded-full border cursor-pointer ${
+                aria-expanded={mobileOpen}
+                className={`lg:hidden flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full border cursor-pointer transition-colors ${
                   useDarkChrome
                     ? 'border-white/20 bg-white/10 text-white'
                     : 'border-black/15 bg-black/5 text-black'
@@ -881,20 +902,51 @@ export function StudioHeader({
 
         {/* ================= MOBILE NAVIGATION SHEET ================= */}
         {mobileOpen && (
-          <div className="lg:hidden bg-white text-[#09090B] border-b border-black/10 shadow-2xl max-h-[82vh] overflow-y-auto px-5 py-5 space-y-5">
+          <div className="lg:hidden anim-mega-in bg-white/98 backdrop-blur-xl text-[#09090B] border-b border-black/10 shadow-2xl max-h-[calc(100dvh-3.75rem)] overflow-y-auto px-4 py-4 space-y-4">
+            {/* Branch Status + Sound Toggle Utility Row */}
+            <div className="flex items-center justify-between gap-2 pb-3 border-b border-black/8">
+              <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full bg-[#5A2FC4]/10 text-[#5A2FC4]">
+                <TirangaHairline className="w-3.5 h-[2px]" />
+                <span>{t('India Branch · Bhopal', 'भारत शाखा · भोपाल')}</span>
+              </span>
+
+              <button
+                type="button"
+                onClick={onToggleMute}
+                className="inline-flex items-center gap-2 rounded-full border border-black/12 bg-[#F3F1EC] px-3 py-1.5 font-mono text-[10px] font-medium text-zinc-700 cursor-pointer"
+              >
+                <span className="flex items-center gap-[2px] h-3">
+                  {[0, 1, 2].map((bar) => (
+                    <span
+                      key={bar}
+                      className={`w-[2px] rounded-full ${
+                        muted ? 'h-1 bg-zinc-400' : 'anim-eq-bar bg-[#5A2FC4]'
+                      }`}
+                      style={{ animationDelay: `${bar * 0.14}s` }}
+                    />
+                  ))}
+                </span>
+                <span>{muted ? t('Sound Off', 'ध्वनि बंद') : t('Sound On', 'ध्वनि चालू')}</span>
+              </button>
+            </div>
+
             <div className="grid grid-cols-2 gap-2">
               {[
-                { label: t('Home', 'होम'), path: '/' },
-                { label: t('About', 'परिचय'), path: '/about' },
-                { label: t('All Services', 'सभी सेवाएं'), path: '/services' },
-                { label: t('All Work', 'सभी प्रोजेक्ट्स'), path: '/work' },
-                { label: t('Careers', 'करियर'), path: '/careers' },
+                { label: t('Home', 'होम'), path: '/', active: isHome },
+                { label: t('About', 'परिचय'), path: '/about', active: isAbout },
+                { label: t('All Services', 'सभी सेवाएं'), path: '/services', active: isServices },
+                { label: t('All Work', 'सभी प्रोजेक्ट्स'), path: '/work', active: isWork },
+                { label: t('Careers', 'करियर'), path: '/careers', active: isCareers },
               ].map((link) => (
                 <button
                   key={link.path}
                   type="button"
                   onClick={() => go(link.path)}
-                  className="px-3.5 py-2.5 rounded-xl bg-[#F3F1EC] text-sm font-medium text-left cursor-pointer"
+                  className={`px-3.5 py-2.5 rounded-xl text-sm font-medium text-left cursor-pointer transition-colors ${
+                    link.active
+                      ? 'bg-[#09090B] text-white'
+                      : 'bg-[#F3F1EC] text-[#09090B] hover:bg-[#E7E4DC]'
+                  }`}
                 >
                   {link.label}
                 </button>
@@ -912,26 +964,26 @@ export function StudioHeader({
               </button>
             </div>
 
-            <div className="border-t border-black/10 pt-4 space-y-2.5">
-              <div className="font-mono text-[10px] uppercase tracking-widest text-zinc-400">
-                Engineering &amp; AI Services
+            <div className="border-t border-black/10 pt-3.5 space-y-2">
+              <div className="font-mono text-[10px] uppercase tracking-widest text-zinc-400 px-1">
+                {t('Engineering & AI Services', 'इंजीनियरिंग और AI सेवाएं')}
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
                 {SERVICES_CATALOG.map((s) => (
                   <button
                     key={s.slug}
                     type="button"
                     onClick={() => go(`/services/${s.slug}`)}
-                    className="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-[#F3F1EC] text-left text-xs font-medium cursor-pointer"
+                    className="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl hover:bg-[#F3F1EC] active:bg-[#EAE7DF] text-left text-xs font-medium cursor-pointer"
                   >
-                    <span className="flex items-center gap-2">
+                    <span className="flex items-center gap-2 min-w-0">
                       <span
-                        className="h-2 w-2 rounded-full"
+                        className="h-2 w-2 rounded-full shrink-0"
                         style={{ backgroundColor: s.accent }}
                       />
-                      {s.title}
+                      <span className="truncate">{s.title}</span>
                     </span>
-                    <span className="font-mono text-[10px] text-zinc-500">
+                    <span className="font-mono text-[10px] text-zinc-500 shrink-0">
                       {s.startingInr}
                     </span>
                   </button>

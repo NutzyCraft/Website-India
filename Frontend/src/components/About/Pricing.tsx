@@ -64,10 +64,10 @@ export function Pricing({ onSelectPlan }: PricingProps) {
   return (
     <section
       id="pricing"
-      className="relative w-full bg-[#F0EFEE] text-[#09090B] px-6 sm:px-10 py-24 sm:py-32"
+      className="relative w-full bg-[#F0EFEE] text-[#09090B] px-4 sm:px-10 py-16 sm:py-32"
     >
       <div className="max-w-6xl mx-auto">
-        <div className="flex flex-wrap items-end justify-between gap-6 mb-14">
+        <div className="flex flex-wrap items-end justify-between gap-6 mb-10 sm:mb-14">
           <div>
             <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">
               {t('06 // TRANSPARENT ENGAGEMENTS', '06 // पारदर्शी प्राइसिंग')}
@@ -164,7 +164,7 @@ export function Pricing({ onSelectPlan }: PricingProps) {
             return (
               <div
                 key={tier.id}
-                className={`flex flex-col justify-between p-7 border transition-transform hover:-translate-y-1 ${
+                className={`flex flex-col justify-between p-5 sm:p-7 border transition-transform hover:-translate-y-1 ${
                   darkCard
                     ? 'bg-[#000000] text-[#F3F1EC] border-black shadow-[0_24px_60px_rgba(90,47,196,0.2)]'
                     : 'bg-[#F3F1EC] text-[#09090B] border-black/20'
@@ -192,7 +192,7 @@ export function Pricing({ onSelectPlan }: PricingProps) {
                   </p>
 
                   <div className="mt-6 pb-6 border-b border-current/15 flex items-baseline gap-2">
-                    <span className="text-4xl font-semibold tracking-tight">{price}</span>
+                    <span className="text-3xl sm:text-4xl font-semibold tracking-tight">{price}</span>
                     <span
                       className={`font-mono text-xs uppercase ${
                         darkCard ? 'text-zinc-400' : 'text-zinc-500'

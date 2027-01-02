@@ -30,9 +30,9 @@ export function ServiceDetailPage({
   )
 
   return (
-    <div className="min-h-screen bg-[#F0EFEE] text-[#09090B] pt-28 pb-16">
+    <div className="min-h-screen bg-[#F0EFEE] text-[#09090B] pt-20 sm:pt-28 pb-16">
       {/* Top Breadcrumb + Hero */}
-      <section className="px-6 sm:px-10 pb-16 border-b border-black/10">
+      <section className="px-4 sm:px-10 pb-12 sm:pb-16 border-b border-black/10">
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500 mb-6">
             <button
@@ -65,7 +65,7 @@ export function ServiceDetailPage({
                 </span>
               </div>
 
-              <h1 className="text-4xl sm:text-6xl font-semibold tracking-[-0.04em] leading-[1.04]">
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.04em] leading-[1.06]">
                 {service.heroHeadline}
               </h1>
 
@@ -97,7 +97,7 @@ export function ServiceDetailPage({
             </div>
 
             {/* Right Quick Specs Card */}
-            <div className="lg:col-span-4 bg-[#09090B] text-[#F3F1EC] p-6 border-2 border-black shadow-[8px_8px_0_#5A2FC4] space-y-5">
+            <div className="lg:col-span-4 bg-[#09090B] text-[#F3F1EC] p-5 sm:p-6 border-2 border-black shadow-[4px_4px_0_#5A2FC4] sm:shadow-[8px_8px_0_#5A2FC4] space-y-5">
               <div className="flex items-center gap-3 pb-4 border-b border-white/12">
                 <img
                   src="/images/nutzy-mascot-transparent.png"
@@ -161,7 +161,7 @@ export function ServiceDetailPage({
       </section>
 
       {/* What We Build Deliverables Grid */}
-      <section className="px-6 sm:px-10 py-16 border-b border-black/10">
+      <section className="px-4 sm:px-10 py-12 sm:py-16 border-b border-black/10">
         <div className="max-w-6xl mx-auto">
           <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">
             01 // WHAT WE DELIVER
@@ -193,7 +193,7 @@ export function ServiceDetailPage({
       </section>
 
       {/* Use Cases + Delivery Process */}
-      <section className="px-6 sm:px-10 py-16 border-b border-black/10">
+      <section className="px-4 sm:px-10 py-12 sm:py-16 border-b border-black/10">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10">
           {/* Real Business Use Cases */}
           <div className="lg:col-span-5 space-y-6">
@@ -257,7 +257,7 @@ export function ServiceDetailPage({
 
       {/* Related Completed Case Studies */}
       {relatedWorks.length > 0 && (
-        <section className="px-6 sm:px-10 py-16 border-b border-black/10">
+        <section className="px-4 sm:px-10 py-12 sm:py-16 border-b border-black/10">
           <div className="max-w-6xl mx-auto">
             <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
               <div>
@@ -310,7 +310,7 @@ export function ServiceDetailPage({
       )}
 
       {/* Other Services Switcher */}
-      <section className="px-6 sm:px-10 pt-14">
+      <section className="px-4 sm:px-10 pt-10 sm:pt-14">
         <div className="max-w-6xl mx-auto">
           <div className="flex items-center justify-between mb-6">
             <span className="font-mono text-xs uppercase tracking-widest text-zinc-500">

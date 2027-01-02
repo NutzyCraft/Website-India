@@ -72,6 +72,24 @@ body {
   font-family: var(--font-sans);
   margin: 0;
   padding: 0;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Responsive sticky offset for FoldingCards so cards never clip on short mobile screens */
+.folding-card-sticky {
+  top: calc(64px + var(--card-idx, 0) * 28px);
+}
+
+@media (min-width: 640px) {
+  .folding-card-sticky {
+    top: calc(72px + var(--card-idx, 0) * 54px);
+  }
 }
 
 .font-pixel {

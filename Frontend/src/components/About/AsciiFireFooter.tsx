@@ -177,8 +177,8 @@ export function AsciiFireFooter({
     const initGrid = () => {
       // Measure UNSCALED stage dimensions so canvas is ALWAYS crisp Retina 100% resolution
       // even when wordmarkWrapRef is scaled down to 0.30x!
-      logicalW = Math.max(320, stageEl.clientWidth || 1000)
-      logicalH = Math.max(190, stageEl.clientHeight || 300)
+      logicalW = Math.max(280, stageEl.clientWidth || 1000)
+      logicalH = Math.max(120, stageEl.clientHeight || 260)
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
       canvas.width = Math.round(logicalW * dpr)
       canvas.height = Math.round(logicalH * dpr)
@@ -387,10 +387,10 @@ export function AsciiFireFooter({
   return (
     <footer
       ref={footerRef}
-      className="relative w-full bg-[#000000] text-[#F3F1EC] pt-16 pb-10 px-6 sm:px-10 overflow-x-clip"
+      className="relative w-full bg-[#000000] text-[#F3F1EC] pt-12 sm:pt-16 pb-20 sm:pb-10 px-4 sm:px-10 overflow-x-clip"
     >
       {/* Top Footer Metadata & Links — rock-steady contrast while wordmark below expands */}
-      <div className="max-w-6xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-8 pb-14 border-b border-white/15">
+      <div className="max-w-6xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8 pb-10 sm:pb-14 border-b border-white/15">
         <div className="col-span-2 sm:col-span-1 space-y-3">
           <div className="flex items-center gap-3">
             <div className="h-12 w-12 rounded-xl bg-white/5 border border-[#5EEAD4]/35 p-1 flex items-center justify-center shrink-0">
@@ -483,11 +483,11 @@ export function AsciiFireFooter({
           </ul>
         </div>
 
-        <div className="space-y-2.5">
+        <div className="space-y-2.5 min-w-0">
           <h4 className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">
             {t('BRANCHES', 'शाखाएं')}
           </h4>
-          <ul className="space-y-1.5 text-sm text-zinc-300">
+          <ul className="space-y-1.5 text-xs sm:text-sm text-zinc-300 break-words">
             <li>{t('India Branch · Bhopal, MP & Remote', 'भारत शाखा · भोपाल (म.प्र.) और रिमोट')}</li>
             <li>
               <a
@@ -503,11 +503,11 @@ export function AsciiFireFooter({
           </ul>
         </div>
 
-        <div className="space-y-2.5">
+        <div className="space-y-2.5 min-w-0">
           <h4 className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">
             {t('CONTACT', 'संपर्क')}
           </h4>
-          <ul className="space-y-1.5 text-sm text-zinc-300">
+          <ul className="space-y-1.5 text-xs sm:text-sm text-zinc-300 break-words">
             <li>
               <button
                 type="button"
@@ -550,7 +550,7 @@ export function AsciiFireFooter({
         {/* Unscaled outer stage for accurate scroll progress + crisp Retina canvas sizing */}
         <div
           ref={stageRef}
-          className="relative w-full h-[195px] sm:h-[280px] md:h-[340px] flex items-center justify-center"
+          className="relative w-full h-[130px] sm:h-[280px] md:h-[340px] flex items-center justify-center"
         >
           {/* Ambient radial aura that blooms outward behind the wordmark as it grows */}
           <div

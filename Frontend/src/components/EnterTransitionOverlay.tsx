@@ -193,7 +193,7 @@ export function EnterTransitionOverlay({
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[130] h-screen w-screen"
+      className="pointer-events-none fixed inset-0 z-[130] h-dvh w-screen"
     />
   )
 }

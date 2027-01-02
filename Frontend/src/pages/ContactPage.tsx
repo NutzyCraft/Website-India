@@ -185,21 +185,21 @@ export function ContactPage({
   const budgetOptions = currency === 'INR' ? BUDGET_INR : BUDGET_USD
 
   return (
-    <div className="min-h-screen bg-white text-[#09090B] pt-16">
+    <div className="min-h-screen bg-white text-[#09090B] pt-14 sm:pt-16">
       {/* ==================== SECTION 1: AIRY CLEAN CONTACT HERO ==================== */}
-      <section className="relative overflow-hidden bg-white px-6 sm:px-10 pt-20 pb-20 sm:pt-28 sm:pb-24 border-b border-black/[0.07]">
+      <section className="relative overflow-hidden bg-white px-4 sm:px-10 pt-12 pb-14 sm:pt-28 sm:pb-24 border-b border-black/[0.07]">
         {/* Whisper-light architectural Indian Jaali accent in top corners */}
-        <JaaliLatticeOverlay className="absolute -top-24 -left-24 h-[320px] w-[320px] opacity-45" />
-        <JaaliLatticeOverlay className="absolute -top-24 -right-24 h-[320px] w-[320px] opacity-45 rotate-45" />
+        <JaaliLatticeOverlay className="absolute -top-24 -left-24 h-[220px] w-[220px] sm:h-[320px] sm:w-[320px] opacity-45" />
+        <JaaliLatticeOverlay className="absolute -top-24 -right-24 h-[220px] w-[220px] sm:h-[320px] sm:w-[320px] opacity-45 rotate-45" />
 
         <div className="relative z-10 max-w-4xl mx-auto text-center">
           {/* Contact Eyebrow + Nutzy Namaste Pill */}
-          <div className="inline-flex items-center gap-2 rounded-full bg-[#5A2FC4]/[0.07] border border-[#5A2FC4]/15 px-3.5 py-1.5 text-xs font-medium text-[#5A2FC4] mb-6">
+          <div className="inline-flex items-center gap-2 rounded-full bg-[#5A2FC4]/[0.07] border border-[#5A2FC4]/15 px-3.5 py-1.5 text-xs font-medium text-[#5A2FC4] mb-5 sm:mb-6">
             <TirangaHairline className="w-4 h-[2.5px]" />
             <span>{t('Contact · NutzyCraft India', 'संपर्क करें · नट्ज़ीक्राफ्ट इंडिया')}</span>
           </div>
 
-          <h1 className="text-4xl sm:text-6xl md:text-[64px] font-semibold tracking-[-0.04em] leading-[1.06] text-[#09090B]">
+          <h1 className="text-3xl sm:text-6xl md:text-[64px] font-semibold tracking-[-0.04em] leading-[1.08] text-[#09090B]">
             {t("Let's talk about what's next.", 'आइए मिलकर अगला बड़ा प्रोजेक्ट बनाएं।')}
           </h1>
 
@@ -328,16 +328,16 @@ export function ContactPage({
       {/* ==================== SECTION 2: START A CONVERSATION SPLIT FORM ==================== */}
       <section
         id="conversation-form"
-        className="scroll-mt-20 bg-[#F7F6F4] px-6 sm:px-10 py-20 sm:py-28"
+        className="scroll-mt-16 sm:scroll-mt-20 bg-[#F7F6F4] px-4 sm:px-10 py-14 sm:py-28"
       >
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* LEFT: Human 3-Step Story + Direct Inbox Option */}
-          <div className="lg:col-span-5 space-y-8 lg:sticky lg:top-28">
+          <div className="lg:col-span-5 space-y-7 sm:space-y-8 lg:sticky lg:top-28">
             <div>
-              <div className="text-sm font-semibold text-[#5A2FC4] mb-3">
+              <div className="text-sm font-semibold text-[#5A2FC4] mb-2.5 sm:mb-3">
                 {t('Start a conversation', 'बातचीत शुरू करें')}
               </div>
-              <h2 className="text-4xl sm:text-5xl font-semibold tracking-[-0.04em] leading-[1.06] text-[#09090B]">
+              <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.04em] leading-[1.08] text-[#09090B]">
                 {t('Tell us about your project.', 'अपने प्रोजेक्ट के बारे में बताएं।')}
               </h2>
             </div>
@@ -449,10 +449,10 @@ export function ContactPage({
 
           {/* RIGHT: Clean Floating Rounded White Form Card */}
           <div className="lg:col-span-7">
-            <div className="rounded-3xl bg-white border border-black/[0.07] shadow-[0_24px_65px_rgba(9,9,11,0.06)] p-6 sm:p-9">
+            <div className="rounded-2xl sm:rounded-3xl bg-white border border-black/[0.07] shadow-[0_24px_65px_rgba(9,9,11,0.06)] p-5 sm:p-9">
               {!submitted ? (
                 <form onSubmit={handleSubmit} className="space-y-6">
-                  {/* Normal, Clean Airy Text Inputs */}
+                  {/* Normal, Clean Airy Text Inputs (16px on mobile prevents iOS Safari focus zoom) */}
                   <div className="space-y-3.5">
                     <input
                       type="text"
@@ -460,7 +460,7 @@ export function ContactPage({
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder={t('Full name', 'आपका पूरा नाम')}
-                      className="w-full rounded-xl border border-zinc-200 bg-white px-4 py-3.5 text-sm text-[#09090B] placeholder:text-zinc-400 focus:border-[#5A2FC4] focus:ring-4 focus:ring-[#5A2FC4]/10 focus:outline-none transition-all"
+                      className="w-full rounded-xl border border-zinc-200 bg-white px-4 py-3.5 text-base sm:text-sm text-[#09090B] placeholder:text-zinc-400 focus:border-[#5A2FC4] focus:ring-4 focus:ring-[#5A2FC4]/10 focus:outline-none transition-all"
                     />
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -470,14 +470,14 @@ export function ContactPage({
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder={t('Work email', 'ईमेल पता')}
-                        className="w-full rounded-xl border border-zinc-200 bg-white px-4 py-3.5 text-sm text-[#09090B] placeholder:text-zinc-400 focus:border-[#5A2FC4] focus:ring-4 focus:ring-[#5A2FC4]/10 focus:outline-none transition-all"
+                        className="w-full rounded-xl border border-zinc-200 bg-white px-4 py-3.5 text-base sm:text-sm text-[#09090B] placeholder:text-zinc-400 focus:border-[#5A2FC4] focus:ring-4 focus:ring-[#5A2FC4]/10 focus:outline-none transition-all"
                       />
                       <input
                         type="tel"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder={t('Phone or WhatsApp', 'फोन या व्हाट्सएप नंबर')}
-                        className="w-full rounded-xl border border-zinc-200 bg-white px-4 py-3.5 text-sm text-[#09090B] placeholder:text-zinc-400 focus:border-[#5A2FC4] focus:ring-4 focus:ring-[#5A2FC4]/10 focus:outline-none transition-all"
+                        className="w-full rounded-xl border border-zinc-200 bg-white px-4 py-3.5 text-base sm:text-sm text-[#09090B] placeholder:text-zinc-400 focus:border-[#5A2FC4] focus:ring-4 focus:ring-[#5A2FC4]/10 focus:outline-none transition-all"
                       />
                     </div>
 
@@ -489,7 +489,7 @@ export function ContactPage({
                         'Company or website (optional)',
                         'कंपनी या वेबसाइट (वैकल्पिक)',
                       )}
-                      className="w-full rounded-xl border border-zinc-200 bg-white px-4 py-3.5 text-sm text-[#09090B] placeholder:text-zinc-400 focus:border-[#5A2FC4] focus:ring-4 focus:ring-[#5A2FC4]/10 focus:outline-none transition-all"
+                      className="w-full rounded-xl border border-zinc-200 bg-white px-4 py-3.5 text-base sm:text-sm text-[#09090B] placeholder:text-zinc-400 focus:border-[#5A2FC4] focus:ring-4 focus:ring-[#5A2FC4]/10 focus:outline-none transition-all"
                     />
                   </div>
 
@@ -587,7 +587,7 @@ export function ContactPage({
                         'Tell us about your project',
                         'अपने प्रोजेक्ट के बारे में विस्तार से लिखें',
                       )}
-                      className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3.5 text-sm text-[#09090B] placeholder:text-zinc-400 focus:border-[#5A2FC4] focus:ring-4 focus:ring-[#5A2FC4]/10 focus:outline-none resize-y transition-all"
+                      className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3.5 text-base sm:text-sm text-[#09090B] placeholder:text-zinc-400 focus:border-[#5A2FC4] focus:ring-4 focus:ring-[#5A2FC4]/10 focus:outline-none resize-y transition-all"
                     />
                     <p className="text-xs text-zinc-400 pl-1">
                       {t(

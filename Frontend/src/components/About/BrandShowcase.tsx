@@ -277,14 +277,14 @@ export function BrandShowcase({
   return (
     <section
       id="brand"
-      className="relative w-full bg-[#F0EFEE] text-[#09090B] px-5 sm:px-10 py-24 sm:py-32 border-b border-black/10 overflow-hidden"
+      className="relative w-full bg-[#F0EFEE] text-[#09090B] px-4 sm:px-10 py-16 sm:py-32 border-b border-black/10 overflow-hidden"
     >
       {/* Subtle Rajasthani / Bhopal Jaali Architectural Watermark */}
-      <JaaliLatticeOverlay className="absolute -top-24 -right-24 h-[380px] w-[380px] opacity-75" />
+      <JaaliLatticeOverlay className="absolute -top-24 -right-24 h-[260px] w-[260px] sm:h-[380px] sm:w-[380px] opacity-75" />
 
       <div className="relative z-10 max-w-6xl mx-auto">
         {/* Top Eyebrow Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-10 font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500">
+        <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 mb-7 sm:mb-10 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.18em] text-zinc-500">
           <span className="inline-flex items-center gap-2">
             <TirangaHairline className="w-5 h-[2.5px]" />
             <span>
@@ -307,9 +307,9 @@ export function BrandShowcase({
           <div className="lg:col-span-6 flex flex-col">
             <div className="relative flex-1 rounded-2xl bg-[#F3F1EC] text-[#09090B] border border-black/18 shadow-[0_22px_55px_rgba(9,9,11,0.08)] overflow-hidden flex flex-col justify-between">
               {/* Studio Chrome Header Bar (matches BrowserPreview & FoldingCards) */}
-              <div className="flex items-center justify-between gap-3 px-5 py-3.5 bg-[#E9E7E1] border-b border-black/12">
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="flex items-center gap-1.5 shrink-0">
+              <div className="flex items-center justify-between gap-2.5 sm:gap-3 px-3.5 sm:px-5 py-3 sm:py-3.5 bg-[#E9E7E1] border-b border-black/12">
+                <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                  <div className="hidden sm:flex items-center gap-1.5 shrink-0">
                     <span className="h-2.5 w-2.5 rounded-full bg-[#FF786F] border border-black/15" />
                     <span className="h-2.5 w-2.5 rounded-full bg-[#B890FF] border border-black/15" />
                     <span className="h-2.5 w-2.5 rounded-full bg-[#7B9EFF] border border-black/15" />
@@ -365,7 +365,7 @@ export function BrandShowcase({
               </div>
 
               {/* Estimator Interactive Body */}
-              <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-5">
+              <div className="p-4 sm:p-6 flex-1 flex flex-col justify-between gap-4 sm:gap-5">
                 {/* Step 1: Select What You Want to Build */}
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-zinc-500">
@@ -642,7 +642,7 @@ export function BrandShowcase({
                 </span>
               </div>
 
-              <div className="grid grid-cols-4 gap-1.5 rounded-xl bg-[#F3F1EC] p-1">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 rounded-xl bg-[#F3F1EC] p-1">
                 {PROCESS_STEPS.map((step, idx) => {
                   const active = idx === activeStep
                   return (

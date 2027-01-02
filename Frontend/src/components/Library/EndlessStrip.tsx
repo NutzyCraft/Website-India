@@ -892,6 +892,11 @@ export function EndlessStrip({
     velocityRef.current = 0.72
     setActiveWorkIdx(index)
     setIndexOpen(false)
+    if (isPortraitMobile) {
+      document
+        .getElementById(`crt-mobile-work-${index}`)
+        ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
   }
 
   return (
@@ -908,19 +913,20 @@ export function EndlessStrip({
         />
 
         {/* Top Studio OS Command Bar */}
-        <header className="relative z-30 flex items-center justify-between gap-3 px-4 sm:px-7 py-3 border-b border-white/10 bg-[#07080D]/90 backdrop-blur-md">
+        <header className="relative z-30 flex items-center justify-between gap-2 sm:gap-3 px-3 sm:px-7 py-2.5 sm:py-3 border-b border-white/10 bg-[#07080D]/90 backdrop-blur-md">
           {/* Left: Exit PC Pill + Live Branch Status */}
-          <div className="flex items-center gap-2.5 min-w-0">
+          <div className="flex items-center gap-2 min-w-0 shrink-0">
             <button
               type="button"
               onClick={() => {
                 soundEngine.playKeyClack()
                 onBack()
               }}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] hover:bg-white/[0.12] hover:border-[#7B9EFF]/60 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-wider text-zinc-200 transition-colors cursor-pointer shrink-0"
+              className="inline-flex items-center gap-1 sm:gap-1.5 rounded-full border border-white/15 bg-white/[0.05] hover:bg-white/[0.12] hover:border-[#7B9EFF]/60 px-2.5 sm:px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-wider text-zinc-200 transition-colors cursor-pointer shrink-0 whitespace-nowrap"
             >
               <ArrowLeft className="h-3 w-3" />
-              {t('Exit PC', 'PC से बाहर')}
+              <span className="sm:hidden">{t('Exit', 'बाहर')}</span>
+              <span className="hidden sm:inline">{t('Exit PC', 'PC से बाहर')}</span>
             </button>
 
             <div className="hidden lg:inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-500/10 px-3 py-1.5 font-mono text-[10px] text-emerald-300">
@@ -930,16 +936,16 @@ export function EndlessStrip({
           </div>
 
           {/* Center: Brand Mark + OS Identity */}
-          <div className="flex items-center gap-2.5 shrink-0">
-            <div className="h-8 w-8 rounded-xl bg-white/[0.06] border border-white/15 p-1 flex items-center justify-center">
+          <div className="flex items-center gap-2 min-w-0 shrink-0">
+            <div className="h-7 w-7 sm:h-8 sm:w-8 rounded-lg sm:rounded-xl bg-white/[0.06] border border-white/15 p-1 flex items-center justify-center shrink-0">
               <img
                 src="/images/nutzy-mascot-transparent.png"
                 alt="NutzyCraft"
                 className="h-full w-full object-contain"
               />
             </div>
-            <div className="flex items-center gap-2">
-              <span className="font-semibold tracking-tight text-sm sm:text-base text-white">
+            <div className="hidden min-[400px]:flex items-center gap-2">
+              <span className="font-semibold tracking-tight text-xs sm:text-base text-white whitespace-nowrap">
                 NutzyCraft
               </span>
               <span className="hidden sm:inline-block rounded-md font-pixel text-[10px] px-1.5 py-0.5 bg-[#5EEAD4] text-black leading-none">
@@ -958,7 +964,7 @@ export function EndlessStrip({
               <button
                 type="button"
                 onClick={() => setLang('en')}
-                className={`px-2 py-1 rounded-full font-semibold transition-colors cursor-pointer ${
+                className={`px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-full font-semibold transition-colors cursor-pointer ${
                   lang === 'en' ? 'bg-[#F3F1EC] text-black' : 'text-zinc-400 hover:text-white'
                 }`}
               >
@@ -967,7 +973,7 @@ export function EndlessStrip({
               <button
                 type="button"
                 onClick={() => setLang('hi')}
-                className={`px-2 py-1 rounded-full font-semibold transition-colors cursor-pointer ${
+                className={`px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-full font-semibold transition-colors cursor-pointer ${
                   lang === 'hi' ? 'bg-[#FF9933] text-black' : 'text-zinc-400 hover:text-white'
                 }`}
               >
@@ -1000,7 +1006,7 @@ export function EndlessStrip({
               type="button"
               onClick={() => soundEngine.toggleMute()}
               aria-label={muted ? 'Unmute audio' : 'Mute audio'}
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] hover:border-[#B890FF] text-zinc-200 transition-colors cursor-pointer"
+              className="hidden sm:flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] hover:border-[#B890FF] text-zinc-200 transition-colors cursor-pointer"
             >
               {muted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
             </button>
@@ -1011,7 +1017,8 @@ export function EndlessStrip({
                 soundEngine.playHoverTick()
                 setIndexOpen((v) => !v)
               }}
-              className={`inline-flex items-center gap-1.5 h-8 px-3 rounded-full border font-mono text-[10px] uppercase tracking-wider transition-colors cursor-pointer ${
+              aria-label="Toggle Archive Index"
+              className={`inline-flex items-center gap-1.5 h-8 px-2.5 sm:px-3 rounded-full border font-mono text-[10px] uppercase tracking-wider transition-colors cursor-pointer ${
                 indexOpen
                   ? 'bg-[#B890FF] text-black border-[#B890FF] font-semibold'
                   : 'border-white/15 bg-white/[0.05] hover:border-[#B890FF] text-zinc-200'
@@ -1027,9 +1034,10 @@ export function EndlessStrip({
                 soundEngine.playKeyClack()
                 onStartProject('Simple Website (From ₹3,500+)')
               }}
-              className="inline-flex items-center gap-1 rounded-full bg-[#F3F1EC] hover:bg-[#5EEAD4] text-black px-3.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-full bg-[#F3F1EC] hover:bg-[#5EEAD4] text-black px-2.5 sm:px-3.5 py-1.5 font-mono text-[9.5px] sm:text-[10px] font-semibold uppercase tracking-wider transition-colors cursor-pointer whitespace-nowrap"
             >
-              <span>{t('Start ₹3.5K+', '₹3.5K+ शुरू करें')}</span>
+              <span className="sm:hidden">{t('Quote', 'कोटेशन')}</span>
+              <span className="hidden sm:inline">{t('Start ₹3.5K+', '₹3.5K+ शुरू करें')}</span>
               <ArrowUpRight className="h-3 w-3" />
             </button>
           </div>
@@ -1055,7 +1063,7 @@ export function EndlessStrip({
 
         {/* Modern Floating Quick-Index & Site Launcher Drawer */}
         {indexOpen && (
-          <div className="absolute top-[60px] right-4 sm:right-7 z-50 w-[310px] sm:w-[340px] rounded-2xl bg-[#0D0F16]/95 border border-white/18 p-3.5 shadow-[0_24px_60px_rgba(0,0,0,0.75)] backdrop-blur-xl">
+          <div className="absolute top-[56px] sm:top-[60px] right-3 sm:right-7 z-50 w-[min(calc(100vw-2rem),340px)] max-h-[calc(100dvh-120px)] overflow-y-auto rounded-2xl bg-[#0D0F16]/95 border border-white/18 p-3.5 shadow-[0_24px_60px_rgba(0,0,0,0.75)] backdrop-blur-xl">
             <div className="flex items-center justify-between px-2 pb-2 border-b border-white/10">
               <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-400">
                 STUDIO ARCHIVE (07)
@@ -1153,12 +1161,13 @@ export function EndlessStrip({
               </div>
             </div>
 
-            {STUDIO_WORKS.map((work) => {
+            {STUDIO_WORKS.map((work, idx) => {
               const extra = WORK_EXTRAS[work.id] ?? WORK_EXTRAS['nutzycraft-os']
               return (
                 <div
                   key={work.id}
-                  className="rounded-2xl border border-white/12 bg-[#0D0E14] p-4 space-y-4"
+                  id={`crt-mobile-work-${idx}`}
+                  className="scroll-mt-4 rounded-2xl border border-white/12 bg-[#0D0E14] p-4 space-y-4"
                 >
                   <div className="flex justify-between font-mono text-[10px] text-zinc-400">
                     <span style={{ color: work.accent }}>
@@ -1263,7 +1272,7 @@ export function EndlessStrip({
           </div>
 
           {/* Center: Clickable 7-Work Pill Switcher Dock */}
-          <div className="flex-1 flex items-center justify-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar">
+          <div className="flex-1 min-w-0 flex items-center justify-start lg:justify-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar">
             {STUDIO_WORKS.map((w, idx) => {
               const active = idx === activeWorkIdx
               const meta = WORK_EXTRAS[w.id]

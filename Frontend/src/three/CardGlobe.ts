@@ -52,7 +52,7 @@ export class CardGlobe {
     const w = container.clientWidth || window.innerWidth
     const h = container.clientHeight || 620
     this.camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100)
-    this.camera.position.set(0, 0, w < 768 ? 10.6 : 8.4)
+    this.camera.position.set(0, 0, w < 480 ? 11.6 : w < 768 ? 10.6 : 8.4)
 
     this.renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -223,28 +223,37 @@ export class CardGlobe {
 
   private bindEvents(): void {
     const dom = this.renderer.domElement
+    // Allow smooth vertical page scrolling on touch screens while dragging horizontally spins the globe
+    dom.style.touchAction = 'pan-y'
+
+    const updatePointer = (e: PointerEvent) => {
+      const rect = dom.getBoundingClientRect()
+      this.pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1
+      this.pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1
+    }
 
     const onPointerDown = (e: PointerEvent) => {
+      updatePointer(e)
       this.isDragging = true
       this.didDrag = false
       this.lastX = e.clientX
       this.lastY = e.clientY
-      dom.setPointerCapture(e.pointerId)
+      if (e.pointerType !== 'touch') {
+        dom.setPointerCapture(e.pointerId)
+      }
     }
 
     const onPointerMove = (e: PointerEvent) => {
-      const rect = dom.getBoundingClientRect()
-      this.pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1
-      this.pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1
+      updatePointer(e)
 
       if (this.isDragging) {
         const dx = e.clientX - this.lastX
         const dy = e.clientY - this.lastY
-        if (Math.abs(dx) > 2 || Math.abs(dy) > 2) {
+        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
           this.didDrag = true
         }
         this.velY = dx * 0.0055
-        this.velX = dy * 0.0045
+        this.velX = e.pointerType === 'touch' ? 0 : dy * 0.0045
         this.sphereGroup.rotation.y += this.velY
         this.sphereGroup.rotation.x = Math.max(
           -0.95,
@@ -256,15 +265,32 @@ export class CardGlobe {
     }
 
     const onPointerUp = (e: PointerEvent) => {
+      const wasTap = !this.didDrag
       this.isDragging = false
-      try {
-        dom.releasePointerCapture(e.pointerId)
-      } catch {
-        // ignore
+      if (e.pointerType !== 'touch') {
+        try {
+          dom.releasePointerCapture(e.pointerId)
+        } catch {
+          // ignore
+        }
       }
-      if (!this.didDrag && this.hovered) {
-        this.onSelectWork(this.hovered.item.workIndex)
+      if (wasTap) {
+        updatePointer(e)
+        this.raycaster.setFromCamera(this.pointer, this.camera)
+        const hits = this.raycaster.intersectObjects(this.cards.map((c) => c.mesh))
+        const hitCard =
+          hits.length > 0
+            ? this.cards.find((c) => c.mesh === hits[0].object) ?? null
+            : this.hovered
+        if (hitCard) {
+          this.onSelectWork(hitCard.item.workIndex)
+        }
       }
+    }
+
+    const onPointerCancel = () => {
+      this.isDragging = false
+      this.didDrag = true
     }
 
     const onPointerLeave = () => {
@@ -276,7 +302,7 @@ export class CardGlobe {
       const w = this.container.clientWidth || window.innerWidth
       const h = this.container.clientHeight || 620
       this.camera.aspect = w / h
-      this.camera.position.z = w < 768 ? 10.6 : 8.4
+      this.camera.position.z = w < 480 ? 11.6 : w < 768 ? 10.6 : 8.4
       this.camera.updateProjectionMatrix()
       this.renderer.setSize(w, h)
     }
@@ -293,6 +319,7 @@ export class CardGlobe {
     dom.addEventListener('pointerdown', onPointerDown)
     dom.addEventListener('pointermove', onPointerMove)
     dom.addEventListener('pointerup', onPointerUp)
+    dom.addEventListener('pointercancel', onPointerCancel)
     dom.addEventListener('pointerleave', onPointerLeave)
     window.addEventListener('resize', onResize)
 
@@ -302,6 +329,7 @@ export class CardGlobe {
         dom.removeEventListener('pointerdown', onPointerDown)
         dom.removeEventListener('pointermove', onPointerMove)
         dom.removeEventListener('pointerup', onPointerUp)
+        dom.removeEventListener('pointercancel', onPointerCancel)
         dom.removeEventListener('pointerleave', onPointerLeave)
         window.removeEventListener('resize', onResize)
       },

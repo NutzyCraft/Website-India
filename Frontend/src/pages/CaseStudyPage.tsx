@@ -35,8 +35,8 @@ export function CaseStudyPage({
   const nextWork = STUDIO_WORKS[(workIndex + 1) % STUDIO_WORKS.length]
 
   return (
-    <div className="min-h-screen bg-[#F0EFEE] text-[#09090B] pt-28 pb-20">
-      <div className="max-w-6xl mx-auto px-6 sm:px-10">
+    <div className="min-h-screen bg-[#F0EFEE] text-[#09090B] pt-20 sm:pt-28 pb-16 sm:pb-20">
+      <div className="max-w-6xl mx-auto px-4 sm:px-10">
         {/* Breadcrumb */}
         <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500 mb-6">
           <button
@@ -78,11 +78,11 @@ export function CaseStudyPage({
               </span>
             </div>
 
-            <h1 className="text-4xl sm:text-6xl font-semibold tracking-[-0.04em] leading-[1.04]">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.04em] leading-[1.06]">
               {work.title}
             </h1>
 
-            <p className="text-xl sm:text-2xl text-zinc-600 font-medium">
+            <p className="text-lg sm:text-2xl text-zinc-600 font-medium">
               {work.tagline}
             </p>
 
@@ -297,12 +297,12 @@ export function CaseStudyPage({
           </div>
 
           {/* Right: 7 Pulled-Apart System Layers */}
-          <div className="lg:col-span-5 rounded-2xl bg-[#09090B] text-[#F3F1EC] p-7 border border-black flex flex-col justify-between gap-6">
+          <div className="lg:col-span-5 rounded-2xl bg-[#09090B] text-[#F3F1EC] p-5 sm:p-7 border border-black flex flex-col justify-between gap-6 overflow-hidden">
             <div>
               <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-400">
                 {t('SYSTEM ARCHITECTURE', 'सिस्टम लेयर्स')}
               </span>
-              <h3 className="mt-1 text-2xl font-semibold tracking-tight">
+              <h3 className="mt-1 text-xl sm:text-2xl font-semibold tracking-tight">
                 {work.editorialTitle}
               </h3>
             </div>
@@ -322,15 +322,15 @@ export function CaseStudyPage({
                 return (
                   <div
                     key={layer}
-                    className="h-9 rounded-lg px-3.5 flex items-center justify-between font-mono text-xs font-semibold text-black transition-transform hover:translate-x-2"
+                    className="h-9 rounded-lg px-3 sm:px-3.5 flex items-center justify-between gap-2 font-mono text-[10px] sm:text-xs font-semibold text-black transition-transform hover:translate-x-1 sm:hover:translate-x-2"
                     style={{
                       backgroundColor: bg,
-                      marginLeft: `${idx * 6}px`,
-                      marginRight: `${(work.editorialLayers.length - 1 - idx) * 6}px`,
+                      marginLeft: `${idx * 4}px`,
+                      marginRight: `${(work.editorialLayers.length - 1 - idx) * 4}px`,
                     }}
                   >
-                    <span>0{idx + 1}</span>
-                    <span>{layer}</span>
+                    <span className="shrink-0">0{idx + 1}</span>
+                    <span className="truncate">{layer}</span>
                   </div>
                 )
               })}

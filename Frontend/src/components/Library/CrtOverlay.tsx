@@ -29,9 +29,12 @@ export function CrtOverlay({
   const fringeRef = useRef<HTMLDivElement>(null)
 
   const isChromium = useMemo(() => isChromiumEngine(), [])
+  const isMobileViewport =
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  const useSvgBulge = isChromium && !isMobileViewport
   const bulgeMapUrl = useMemo(
-    () => (isChromium ? createRadialBulgeMapUrl(256, 0.16) : ''),
-    [isChromium],
+    () => (useSvgBulge ? createRadialBulgeMapUrl(256, 0.16) : ''),
+    [useSvgBulge],
   )
 
   // Analog tube static noise, micro horizontal jitter & RGB fringe driven 100% outside React state
@@ -225,9 +228,9 @@ export function CrtOverlay({
   }, [interferenceRef, isChromium, reducedMotion])
 
   return (
-    <div className="relative h-screen w-screen overflow-hidden bg-[#020205] select-none">
-      {/* Chromium Procedural Radial Bulge SVG Filter — calibrated for crystal-clear UI text */}
-      {isChromium && bulgeMapUrl && (
+    <div className="relative h-dvh w-full overflow-hidden bg-[#020205] select-none">
+      {/* Chromium Procedural Radial Bulge SVG Filter — calibrated for crystal-clear UI text (desktop) */}
+      {useSvgBulge && bulgeMapUrl && (
         <svg className="pointer-events-none absolute h-0 w-0" aria-hidden="true">
           <defs>
             <filter
@@ -262,10 +265,10 @@ export function CrtOverlay({
       {/* Main Curved CRT Viewport Container */}
       <div
         ref={frameRef}
-        className="relative h-full w-full overflow-hidden rounded-[20px] sm:rounded-[30px] border-[6px] sm:border-[12px] border-[#0A0A0E]"
+        className="relative h-full w-full overflow-hidden rounded-[16px] sm:rounded-[30px] border-[4px] sm:border-[12px] border-[#0A0A0E]"
         style={{
-          filter: isChromium ? 'url(#crt-bulge-filter)' : undefined,
-          transform: !isChromium ? 'translate3d(0, 0, 0) scale(1.008)' : undefined,
+          filter: useSvgBulge ? 'url(#crt-bulge-filter)' : undefined,
+          transform: !useSvgBulge && !isMobileViewport ? 'translate3d(0, 0, 0) scale(1.008)' : undefined,
           boxShadow:
             'inset 0 0 70px rgba(0,0,0,0.8), inset 0 0 18px rgba(184,144,255,0.16)',
         }}

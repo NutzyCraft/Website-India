@@ -76,11 +76,11 @@ function KitHoverMicroScene({
           <span>AGENT RAG PIPELINE</span>
           <span className="text-[#B890FF]">{hovered ? 'INFERENCE 180MS' : 'STANDBY'}</span>
         </div>
-        <div className="flex items-center justify-between gap-2 my-auto px-2">
+        <div className="flex items-center justify-between gap-1.5 sm:gap-2 my-auto px-0.5 sm:px-2">
           {['PROMPT', 'VECTOR', 'AGENT', 'ACTION'].map((node, idx) => (
-            <div key={node} className="flex-1 flex flex-col items-center gap-2">
+            <div key={node} className="flex-1 min-w-0 flex flex-col items-center gap-2">
               <div
-                className="h-11 w-full flex items-center justify-center font-mono text-[10px] border transition-all duration-300"
+                className="h-10 sm:h-11 w-full flex items-center justify-center font-mono text-[8px] sm:text-[10px] border transition-all duration-300"
                 style={{
                   transitionDelay: `${idx * 75}ms`,
                   backgroundColor: hovered ? '#B890FF' : 'rgba(255,255,255,0.05)',
@@ -128,19 +128,19 @@ function KitHoverMicroScene({
 
   // Mascot 2.0 Identity Hover Switcher (Transparent Official Mascot <-> 3D Studio Mascot!)
   return (
-    <div className="h-48 w-full bg-[#09090B] p-4 flex items-center justify-between gap-4 border border-black/15 overflow-hidden">
-      <div className="space-y-1.5">
-        <span className="inline-block font-pixel text-[11px] text-[#5EEAD4]">
+    <div className="h-44 sm:h-48 w-full bg-[#09090B] p-3.5 sm:p-4 flex items-center justify-between gap-3 sm:gap-4 border border-black/15 overflow-hidden">
+      <div className="space-y-1.5 min-w-0">
+        <span className="inline-block font-pixel text-[10px] sm:text-[11px] text-[#5EEAD4]">
           {hovered ? '3D STUDIO EDITION' : 'OFFICIAL MASCOT'}
         </span>
-        <p className="font-mono text-[10px] text-zinc-400 max-w-[175px] leading-relaxed">
+        <p className="font-mono text-[9.5px] sm:text-[10px] text-zinc-400 max-w-[175px] leading-relaxed">
           {hovered
             ? 'Next-level 3D Octane vinyl mascot crafted for dark interfaces.'
-            : 'Your Nutzy craftsman logo — hover to transform into 3D Studio Edition.'}
+            : 'Your Nutzy craftsman logo — tap or hover to inspect.'}
         </p>
       </div>
 
-      <div className="relative h-36 w-36 shrink-0 rounded-xl overflow-hidden bg-black border border-white/15 flex items-center justify-center p-2">
+      <div className="relative h-28 w-28 sm:h-36 sm:w-36 shrink-0 rounded-xl overflow-hidden bg-black border border-white/15 flex items-center justify-center p-2">
         <img
           src="/images/nutzy-mascot-transparent.png"
           alt="Official NutzyCraft Mascot"
@@ -174,10 +174,10 @@ export function Products({ onSelectKit, onNavigatePath }: ProductsProps) {
   return (
     <section
       id="capabilities"
-      className="relative w-full bg-[#F0EFEE] text-[#09090B] px-6 sm:px-10 py-24 sm:py-32 border-b border-black/10"
+      className="relative w-full bg-[#F0EFEE] text-[#09090B] px-4 sm:px-10 py-16 sm:py-32 border-b border-black/10"
     >
       <div className="max-w-6xl mx-auto">
-        <div className="flex flex-wrap items-end justify-between gap-4 mb-12">
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-10 sm:mb-12">
           <div>
             <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">
               {t('05 // STUDIO KITS & CAPABILITIES', '05 // हमारी सेवाएं और सॉल्यूशंस')}
@@ -218,9 +218,9 @@ export function Products({ onSelectKit, onNavigatePath }: ProductsProps) {
                     onSelectKit(kit.title)
                   }
                 }}
-                className="group bg-[#F3F1EC] border border-black/18 p-5 sm:p-6 flex flex-col justify-between gap-5 cursor-pointer hover:border-black transition-all"
+                className="group bg-[#F3F1EC] border border-black/18 p-4 sm:p-6 flex flex-col justify-between gap-4 sm:gap-5 cursor-pointer hover:border-black transition-all"
               >
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span
                     className="px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-black"
                     style={{ backgroundColor: kit.accent }}

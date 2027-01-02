@@ -53,7 +53,7 @@ function ScrambleMetric({
 
   return (
     <span
-      className="inline-flex items-center gap-1.5 mx-1.5 px-2.5 py-0.5 align-middle -translate-y-[0.06em] border border-black/15 font-mono text-[0.62em] font-medium tracking-tight text-black leading-tight"
+      className="inline-flex items-center gap-1 sm:gap-1.5 mx-1 sm:mx-1.5 px-2 sm:px-2.5 py-0.5 align-middle -translate-y-[0.06em] border border-black/15 font-mono text-[0.62em] font-medium tracking-tight text-black leading-tight"
       style={{ backgroundColor: accent }}
     >
       <span>{display}</span>
@@ -86,15 +86,15 @@ export function StudioStatement({ reducedMotion }: StudioStatementProps) {
   return (
     <section
       ref={ref}
-      className="relative w-full bg-[#F0EFEE] text-[#09090B] px-6 sm:px-10 py-28 sm:py-36 border-b border-black/10"
+      className="relative w-full bg-[#F0EFEE] text-[#09090B] px-4 sm:px-10 py-16 sm:py-36 border-b border-black/10"
     >
       <div className="max-w-6xl mx-auto">
-        <div className="flex items-center justify-between gap-4 mb-10 font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">
+        <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4 mb-7 sm:mb-10 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.2em] text-zinc-500">
           <span>{t('02 // NUTZYCRAFT INDIA MANIFESTO', '02 // नट्ज़ीक्राफ्ट इंडिया परिचय')}</span>
           <span>{t('COLOMBO ROOTS × BHOPAL, INDIA SCALE', 'कोलंबो नींव × भोपाल, भारत विस्तार')}</span>
         </div>
 
-        <p className="text-[clamp(1.75rem,4.2vw,3.7rem)] font-medium leading-[1.24] tracking-[-0.03em] text-[#09090B]">
+        <p className="text-[clamp(1.45rem,4.4vw,3.7rem)] font-medium leading-[1.32] sm:leading-[1.24] tracking-[-0.03em] text-[#09090B]">
           {isHi ? (
             <>
               NutzyCraft India,{' '}

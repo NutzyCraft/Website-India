@@ -262,11 +262,11 @@ export function NutzyChatbot({
 
   return (
     <>
-      {/* ==================== TACTILE MINI-DECK LAUNCHER (Hidden when deck is open -> ZERO Hero overlap!) ==================== */}
+      {/* ==================== TACTILE MINI-DECK LAUNCHER (Compact Icon FAB on Mobile -> ZERO Hero overlap!) ==================== */}
       {!open && (
         <div
-          className={`fixed right-5 sm:right-6 z-[95] transition-all duration-300 ${
-            nearHeroTop ? 'bottom-[142px] sm:bottom-[120px]' : 'bottom-5 sm:bottom-6'
+          className={`fixed right-3.5 sm:right-6 z-[95] transition-all duration-300 ${
+            nearHeroTop ? 'bottom-[104px] sm:bottom-[120px]' : 'bottom-4 sm:bottom-6'
           }`}
         >
           <button
@@ -277,7 +277,7 @@ export function NutzyChatbot({
               setHasOpened(true)
             }}
             aria-label="Open Nutzy AI Studio Assistant"
-            className="group relative flex items-center gap-2.5 rounded-2xl bg-[#F3F1EC] hover:bg-white text-[#09090B] border-2 border-[#09090B] pl-2 pr-3.5 py-2 shadow-[0_5px_0_#09090B,0_14px_30px_rgba(9,9,11,0.22)] hover:-translate-y-0.5 active:translate-y-[2px] active:shadow-[0_2px_0_#09090B] transition-all cursor-pointer"
+            className="group relative flex items-center gap-0 sm:gap-2.5 rounded-2xl bg-[#F3F1EC] hover:bg-white text-[#09090B] border-2 border-[#09090B] p-1 sm:pl-2 sm:pr-3.5 sm:py-2 shadow-[0_4px_0_#09090B,0_12px_26px_rgba(9,9,11,0.22)] sm:shadow-[0_5px_0_#09090B,0_14px_30px_rgba(9,9,11,0.22)] hover:-translate-y-0.5 active:translate-y-[2px] active:shadow-[0_2px_0_#09090B] transition-all cursor-pointer"
           >
             {/* Mini-CRT Mascot Screen Badge */}
             <span className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-[#09090B] border border-black p-1 shrink-0 overflow-hidden">
@@ -293,7 +293,12 @@ export function NutzyChatbot({
               <span className="absolute top-1 right-1 z-20 h-2 w-2 rounded-full bg-[#5EEAD4]" />
             </span>
 
-            <div className="text-left leading-tight">
+            {/* Mobile-only tiny AI badge pill at bottom center */}
+            <span className="sm:hidden absolute -bottom-2 left-1/2 -translate-x-1/2 rounded bg-[#B890FF] border border-[#09090B] px-1.5 py-[1px] font-mono text-[8px] font-bold uppercase text-black leading-none shadow-xs">
+              AI
+            </span>
+
+            <div className="hidden sm:block text-left leading-tight">
               <div className="flex items-center gap-1.5 text-xs font-bold tracking-tight text-black">
                 <span>Nutzy AI</span>
                 <span className="rounded bg-[#B890FF] px-1.5 py-0.5 font-mono text-[8px] font-bold uppercase text-black leading-none">
@@ -323,7 +328,7 @@ export function NutzyChatbot({
         <div
           role="dialog"
           aria-label="Nutzy AI Mini-Deck Assistant"
-          className="fixed bottom-4 sm:bottom-6 right-4 sm:right-6 z-[110] w-[min(93vw,408px)] max-h-[min(80vh,585px)] rounded-[24px] bg-[#F3F1EC] text-[#09090B] border-2 border-[#09090B] shadow-[0_7px_0_#09090B,0_28px_70px_rgba(9,9,11,0.34)] overflow-hidden flex flex-col anim-mega-in"
+          className="fixed bottom-3 inset-x-3 sm:inset-x-auto sm:bottom-6 sm:right-6 z-[110] sm:w-[408px] max-h-[min(82dvh,585px)] rounded-[22px] sm:rounded-[24px] bg-[#F3F1EC] text-[#09090B] border-2 border-[#09090B] shadow-[0_7px_0_#09090B,0_28px_70px_rgba(9,9,11,0.34)] overflow-hidden flex flex-col anim-mega-in"
         >
           {/* 1. Tactile Hardware Chassis Top Bar */}
           <div className="flex items-center justify-between gap-2 px-4 py-3 bg-[#E9E7E1] border-b border-black/15 shrink-0">
@@ -607,7 +612,7 @@ export function NutzyChatbot({
                 'Ask pricing, apps, AI or type "diwali"...',
                 'कीमत, ऐप, AI या "दिवाली" पूछें...',
               )}
-              className="flex-1 bg-white border border-black/20 focus:border-black rounded-xl px-3.5 py-2.5 text-xs sm:text-[13px] text-[#09090B] placeholder:text-zinc-400 focus:outline-none shadow-inner"
+              className="flex-1 min-w-0 bg-white border border-black/20 focus:border-black rounded-xl px-3.5 py-2.5 text-base sm:text-[13px] text-[#09090B] placeholder:text-zinc-400 focus:outline-none shadow-inner"
             />
             <button
               type="submit"
